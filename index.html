@@ -35,6 +35,9 @@
       --warn: #B57B45;
       --warn-bg: #FBF2E6;
       --warn-border: #E8CAA8;
+      --done: #5F7E68;
+      --done-bg: #EAF2EC;
+      --done-border: #BFD4C4;
 
       --accent: #7D6E63;
       --accent-hover: #64574E;
@@ -65,7 +68,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(244, 241, 235, 0.9);
+      background: rgba(244, 241, 235, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -159,7 +162,14 @@
       color: #fff;
     }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sage {
+      background: var(--c-goal);
+      border-color: var(--c-goal);
+      color: #fff;
+    }
+    .btn-sage:hover { background: #738C78; border-color: #738C78; }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 3px 8px; font-size: 11.5px; border-radius: 7px; }
     .btn-ghost { border-color: transparent; background: transparent; color: var(--text-sub); }
     .btn-ghost:hover { background: #EAE4DA; color: var(--text); border-color: transparent; }
     .btn-danger { color: var(--gain); border-color: #E3C6C2; background: #FDF7F6; }
@@ -259,6 +269,8 @@
     .text-gain { color: var(--gain); }
     .text-loss { color: var(--loss); }
     .text-warn { color: var(--warn); }
+    .text-done { color: var(--done); }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -274,6 +286,8 @@
     .badge-loss { background: var(--loss-bg); color: var(--loss); }
     .badge-neutral { background: #EFECE6; color: var(--text-sub); }
     .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-done { background: var(--done-bg); color: var(--done); border: 1px solid var(--done-border); }
+    .badge-link { background: #EDF2F5; color: #546A7B; }
 
     /* Pie Charts Layout */
     .grid-2 {
@@ -862,37 +876,202 @@
     .switch input:checked + .slider { background: var(--c-goal); }
     .switch input:checked + .slider:before { transform: translateX(16px); }
 
-    /* Projection Controls */
-    .proj-controls {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+    /* ==================== SAVINGS GOALS MODULE ==================== */
+    .surplus-check-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       margin-bottom: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
     }
-    .milestone-grid {
+    .surplus-check-box.over {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .surplus-check-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .surplus-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E7E0D5;
+      overflow: hidden;
+    }
+    .surplus-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--c-goal);
+      transition: width 0.25s ease;
+    }
+    .surplus-bar-fill.over { background: var(--warn); }
+
+    .goals-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin: 14px 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
-    .milestone-card {
-      padding: 13px 14px;
-      border-radius: 12px;
+    .goal-card {
       background: var(--bg-soft);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .milestone-yr { font-size: 12px; font-weight: 700; color: var(--text-sub); }
-    .milestone-val {
-      font-size: 18px;
+    .goal-card.completed {
+      background: #F4F8F5;
+      border-color: var(--done-border);
+    }
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .goal-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin: 3px 0;
+    }
+    .goal-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+    .goal-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .goal-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .goal-progress-track {
+      height: 12px;
+      background: #E8E2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .goal-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9BB39F, #7D9682);
+      transition: width 0.25s ease;
+    }
+    .goal-card.completed .goal-progress-fill {
+      background: linear-gradient(90deg, #6E9177, #56795F);
+    }
+
+    .goal-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .goal-stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
       font-variant-numeric: tabular-nums;
     }
-    .milestone-diff { font-size: 11.5px; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .goal-stat-lbl {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .goal-stat-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .goal-deadline-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+    .goal-deadline-box.tight {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #6B4725;
+    }
+    .goal-deadline-box.on-track {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: #3F5A46;
+    }
+
+    .goal-sim-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #EFEBE4;
+      font-size: 12px;
+    }
+    .goal-sim-title {
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .goal-sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sim-chip {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sim-chip:hover { border-color: var(--accent); background: var(--bg-soft); }
+    .sim-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .goal-sim-result {
+      margin-top: 7px;
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
 
     /* Modals */
     .modal-backdrop {
@@ -1014,14 +1193,13 @@
 
     /* Responsive */
     @media (max-width: 960px) {
-      .metrics-3, .grid-2, .cat-grid { grid-template-columns: 1fr; }
+      .metrics-3, .grid-2, .cat-grid, .goals-grid { grid-template-columns: 1fr; }
       .metrics-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .proj-controls, .milestone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .timeline-grid { grid-template-columns: repeat(11, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .pie-layout { grid-template-columns: 1fr; }
-      .bd-summary-grid { grid-template-columns: 1fr; }
+      .bd-summary-grid, .goal-stats-grid { grid-template-columns: 1fr; }
       .bd-bar-row { grid-template-columns: 1fr auto; }
       .bd-bar-track { grid-column: 1 / -1; }
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1043,7 +1221,7 @@
 
       <nav class="nav-tabs" aria-label="主要分頁">
         <button class="nav-tab active" id="tab-overview" onclick="switchTab('overview')">資產總覽</button>
-        <button class="nav-tab" id="tab-cashflow" onclick="switchTab('cashflow')">收支與推算</button>
+        <button class="nav-tab" id="tab-cashflow" onclick="switchTab('cashflow')">收支與目標</button>
       </nav>
 
       <div class="top-actions">
@@ -1169,7 +1347,7 @@
 
     </section>
 
-    <!-- ==================== PAGE 2: 收支與推算 ==================== -->
+    <!-- ==================== PAGE 2: 收支與目標 ==================== -->
     <section id="page-cashflow" class="page-section">
 
       <!-- Cashflow 5 KPI Cards -->
@@ -1255,62 +1433,21 @@
         <div class="cf-list" id="dca-list"></div>
       </div>
 
-      <!-- Net Worth Compound Projection -->
+      <!-- Savings Goals Management -->
       <div class="card section-gap">
         <div class="card-header">
           <div>
-            <div class="card-title">依目前結餘推算淨資產走勢</div>
-            <div class="card-subtitle">自動連動第一頁目前淨資產，以及本頁每月定期定額與現金結餘進行複利模擬</div>
+            <div class="card-title">存錢目標管理</div>
+            <div class="card-subtitle">設定目標金額與每月存入額，自動計算距離目標、達標時間，並支援連動帳戶與加速試算</div>
           </div>
+          <button class="btn btn-sage btn-sm" onclick="openGoalModal()">＋ 新增存錢目標</button>
         </div>
 
-        <div class="proj-controls">
-          <div class="field">
-            <label for="proj-years">推算年數（年）</label>
-            <input type="number" id="proj-years" min="1" max="40" step="1" onchange="updateProjSetting('years', this.value)" />
-          </div>
-          <div class="field">
-            <label for="proj-invest-rate">投資年化報酬率 (%)</label>
-            <input type="number" id="proj-invest-rate" min="0" max="25" step="0.5" onchange="updateProjSetting('investRate', this.value)" />
-          </div>
-          <div class="field">
-            <label for="proj-cash-rate">活存 / 保守年利率 (%)</label>
-            <input type="number" id="proj-cash-rate" min="0" max="10" step="0.1" onchange="updateProjSetting('cashRate', this.value)" />
-          </div>
-          <div class="field">
-            <label for="proj-annual-bonus">每年額外投入（年終等）</label>
-            <input type="number" id="proj-annual-bonus" min="0" step="10000" onchange="updateProjSetting('annualBonus', this.value)" />
-          </div>
-        </div>
+        <!-- Monthly Cash Surplus Allocation Check -->
+        <div id="goal-surplus-check"></div>
 
-        <div class="chart-box" id="proj-chart-box"></div>
-
-        <div class="milestone-grid" id="proj-milestones"></div>
-
-        <div class="collapse-box">
-          <div class="collapse-header">
-            <div>
-              <div class="card-title" style="font-size:15px;">逐年淨資產推算明細表</div>
-              <div class="card-subtitle">比較複利累積總額、累計投入本金與複利收益</div>
-            </div>
-            <button class="btn btn-sm" id="btn-toggle-proj" onclick="toggleProjTable()">展開 ▾</button>
-          </div>
-          <div class="collapse-body" id="proj-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>年份</th>
-                  <th>年齡 / 經過</th>
-                  <th>累計本金（無報酬）</th>
-                  <th>推算淨資產（含複利）</th>
-                  <th>累積投資收益</th>
-                  <th>較今年成長</th>
-                </tr>
-              </thead>
-              <tbody id="proj-table-body"></tbody>
-            </table>
-          </div>
-        </div>
+        <!-- Goals Cards Grid -->
+        <div id="goals-grid-wrap"></div>
       </div>
 
     </section>
@@ -1474,6 +1611,71 @@
     </div>
   </div>
 
+  <!-- Savings Goal Add / Edit Modal -->
+  <div class="modal-backdrop" id="modal-goal" onclick="backdropClose(event, 'modal-goal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="goal-modal-title">新增存錢目標</div>
+        <button class="modal-close" onclick="closeModal('modal-goal')">✕</button>
+      </div>
+      <input type="hidden" id="goal-edit-id" />
+      <div class="form-grid-2">
+        <div class="field span-2">
+          <label for="goal-name">目標名稱</label>
+          <input type="text" id="goal-name" placeholder="例：購屋頭期款、年度日本旅遊基金、緊急預備金" />
+        </div>
+        <div class="field">
+          <label for="goal-target">目標金額 (TWD)</label>
+          <input type="number" id="goal-target" min="1" step="1000" placeholder="500000" />
+        </div>
+        <div class="field">
+          <label for="goal-monthly">每月預計存入 (TWD)</label>
+          <input type="number" id="goal-monthly" min="0" step="500" placeholder="10000" />
+        </div>
+        <div class="field span-2">
+          <label for="goal-linked-asset">已存金額來源（可連動第一頁目標性／流動性帳戶）</label>
+          <select id="goal-linked-asset" onchange="toggleGoalLinkField()"></select>
+        </div>
+        <div class="field" id="goal-current-wrap">
+          <label for="goal-current">目前已存金額 (TWD)</label>
+          <input type="number" id="goal-current" min="0" step="1000" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="goal-deadline">期望達成年月（選填，自動反推月存額）</label>
+          <input type="month" id="goal-deadline" />
+        </div>
+        <div class="field span-2">
+          <label for="goal-note">備註（選填）</label>
+          <input type="text" id="goal-note" placeholder="例：希望 2030 年前湊齊頭期款" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-goal')">取消</button>
+        <button class="btn btn-primary" onclick="saveGoalItem()">儲存目標</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Deposit Modal (for Manual Goals) -->
+  <div class="modal-backdrop" id="modal-deposit" onclick="backdropClose(event, 'modal-deposit')">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <div class="modal-title" id="deposit-modal-title">快速存入</div>
+        <button class="modal-close" onclick="closeModal('modal-deposit')">✕</button>
+      </div>
+      <input type="hidden" id="deposit-goal-id" />
+      <p id="deposit-goal-info" style="font-size:13px;color:var(--text-sub);margin-bottom:12px;"></p>
+      <div class="field">
+        <label for="deposit-amount">本次存入金額 (TWD)</label>
+        <input type="number" id="deposit-amount" min="1" step="500" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-deposit')">取消</button>
+        <button class="btn btn-sage" onclick="confirmQuickDeposit()">確認存入</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Generic Confirm Modal -->
   <div class="modal-backdrop" id="modal-confirm" onclick="backdropClose(event, 'modal-confirm')">
     <div class="modal-box" style="max-width:420px;">
@@ -1492,10 +1694,10 @@
   <div class="toast" id="toast"></div>
 
 <script>
-(() => {
   'use strict';
 
-  const STORAGE_KEY = 'morandi_wealth_app_v5';
+  const STORAGE_KEY = 'morandi_wealth_app_v6';
+  const LEGACY_KEYS = ['morandi_wealth_app_v5'];
 
   const CATEGORIES = [
     { key: 'liquid',  name: '流動性', desc: '活存、外幣帳戶、緊急預備金', color: '#C8A97E', isStock: false, isDebt: false },
@@ -1514,13 +1716,13 @@
   let state = null;
   let openAssetId = null;
   let monthlyTableOpen = false;
-  let projTableOpen = false;
-  let selectedBreakdownIdx = 0; // 0 = latest vs previous
+  let selectedBreakdownIdx = 0;
   let pendingRestoreData = null;
   let confirmCallback = null;
+  let goalSimState = {}; // { [goalId]: { type: 'monthly2k'|'monthly5k'|'bonus30k' } }
 
-  function uid(prefix = 'id') {
-    return prefix + '_' + Math.random().toString(36).slice(2, 9);
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9);
   }
 
   function getToday() {
@@ -1538,30 +1740,27 @@
     const soon = getFutureDateParts(5);
     const soonDay = soon.day;
     const soonMonth = soon.month;
+    const today = getToday();
+    const yNow = today.getFullYear();
 
     const liq1 = 'liq_richart_twd';
     const liq2 = 'liq_richart_jpy';
     const liq3 = 'liq_sec_bank';
 
     return {
-      version: 5,
+      version: 6,
       lastBackupAt: null,
       rates: { USD: 32.5, JPY: 0.215 },
       assets: [
-        // 流動性
         { id: liq1, category: 'liquid', name: 'Richart 台幣活存', currency: 'TWD', amount: 185000, note: '日常與緊急預備金' },
         { id: liq2, category: 'liquid', name: 'Richart 日幣帳戶', currency: 'JPY', amount: 320000, note: '日本旅遊換匯備用' },
         { id: liq3, category: 'liquid', name: '證券交割戶', currency: 'TWD', amount: 12000, note: '定期定額扣款專用戶' },
-        // 成長性 (股票/ETF)
         { id: 'stk_0050', category: 'growth', name: '0050 元大台灣50', currency: 'TWD', costPrice: 158.5, shares: 8000, currentPrice: 192.0, note: '核心台股市值型 ETF' },
         { id: 'stk_vti',  category: 'growth', name: 'VTI 美股全市場 ETF', currency: 'USD', costPrice: 255.0, shares: 95, currentPrice: 292.5, note: '美股長期複利配置' },
-        // 保障性
         { id: 'pro_ins',  category: 'protect', name: '利變型儲蓄險保價金', currency: 'TWD', amount: 260000, note: '6年期已繳滿' },
         { id: 'pro_cd',   category: 'protect', name: '一年期台幣定存', currency: 'TWD', amount: 150000, note: '保守防禦部位' },
-        // 目標性
         { id: 'goal_house', category: 'goal', name: '購屋頭期款專戶', currency: 'TWD', amount: 420000, note: '目標 250 萬頭期款' },
         { id: 'goal_trip',  category: 'goal', name: '年度旅遊基金', currency: 'TWD', amount: 55000, note: '明年出國旅遊專款' },
-        // 負債
         { id: 'debt_cc',  category: 'debt', name: '信用卡當期未繳', currency: 'TWD', amount: 18500, note: '下月自動扣繳全額' }
       ],
       snapshots: [
@@ -1693,16 +1892,31 @@
           }
         ]
       },
-      projection: {
-        years: 10,
-        investRate: 7.0,
-        cashRate: 1.5,
-        annualBonus: 80000
-      }
+      goals: [
+        {
+          id: 'sg_house',
+          name: '購屋頭期款',
+          targetAmount: 1500000,
+          currentAmount: 420000,
+          monthlyDeposit: 8000,
+          linkedAssetId: 'goal_house',
+          deadline: (yNow + 5) + '-12',
+          note: '自動連動第一頁「購屋頭期款專戶」餘額'
+        },
+        {
+          id: 'sg_trip',
+          name: '年度日本旅遊基金',
+          targetAmount: 80000,
+          currentAmount: 55000,
+          monthlyDeposit: 3500,
+          linkedAssetId: '',
+          deadline: (yNow + 1) + '-08',
+          note: '手動追蹤，可點擊「＋快速存入」累計本月存款'
+        }
+      ]
     };
   }
 
-  // Normalize & migrate legacy data (e.g. without 'goal' or with 'EUR')
   function normalizeState(raw) {
     const def = createDefaultState();
     const s = Object.assign({}, def, raw || {});
@@ -1715,7 +1929,6 @@
     s.assets = Array.isArray(s.assets) ? s.assets.map(a => {
       const item = Object.assign({ id: uid('ast'), category: 'liquid', name: '未命名項目', currency: 'TWD', amount: 0, note: '' }, a);
       if (!['liquid', 'growth', 'protect', 'goal', 'debt'].includes(item.category)) item.category = 'liquid';
-      // Convert legacy EUR to TWD safely
       if (item.currency === 'EUR') {
         if (item.category === 'growth') {
           item.costPrice = round2((Number(item.costPrice) || 0) * oldEurRate);
@@ -1771,15 +1984,32 @@
       note: d.note || ''
     })) : [];
 
-    s.projection = Object.assign({}, def.projection, s.projection || {});
+    s.goals = Array.isArray(s.goals) ? s.goals.map(g => ({
+      id: g.id || uid('sg'),
+      name: g.name || '存錢目標',
+      targetAmount: Math.max(1, Number(g.targetAmount) || 100000),
+      currentAmount: Math.max(0, Number(g.currentAmount) || 0),
+      monthlyDeposit: Math.max(0, Number(g.monthlyDeposit) || 0),
+      linkedAssetId: g.linkedAssetId || '',
+      deadline: g.deadline || '',
+      note: g.note || ''
+    })) : def.goals;
+
     return s;
   }
 
   function loadState() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      let saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        for (let i = 0; i < LEGACY_KEYS.length; i++) {
+          const leg = localStorage.getItem(LEGACY_KEYS[i]);
+          if (leg) { saved = leg; break; }
+        }
+      }
       if (saved) {
         state = normalizeState(JSON.parse(saved));
+        saveState();
         return;
       }
     } catch (e) {
@@ -1800,7 +2030,7 @@
   // Formatting & Math Helpers
   function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
-  function fmtNT(n, showSign = false) {
+  function fmtNT(n, showSign) {
     const val = Math.round(Number(n) || 0);
     const absStr = Math.abs(val).toLocaleString('zh-TW');
     if (val < 0) return '-NT$ ' + absStr;
@@ -1815,7 +2045,7 @@
     return sym + ' ' + num.toLocaleString('zh-TW', { minimumFractionDigits: digits, maximumFractionDigits: digits });
   }
 
-  function fmtPct(n, showSign = false) {
+  function fmtPct(n, showSign) {
     const num = Number(n) || 0;
     const sign = num > 0 && showSign ? '+' : '';
     return sign + num.toFixed(2) + '%';
@@ -1874,6 +2104,7 @@
 
   function showToast(msg) {
     const el = document.getElementById('toast');
+    if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(showToast._t);
@@ -1932,7 +2163,6 @@
   function renderOverview() {
     const t = calcTotals();
 
-    // Top 3 KPI cards (Net worth WITH subtitle row kept!)
     document.getElementById('kpi-net').textContent = fmtNT(t.net);
     document.getElementById('kpi-net-sub').textContent = `正資產 ${fmtNT(t.positive)} − 負債 ${fmtNT(t.sums.debt)}`;
 
@@ -1942,7 +2172,6 @@
     document.getElementById('kpi-debt-ratio').textContent = `負債比 ${debtRatio.toFixed(1)}%`;
     document.getElementById('kpi-debt-sub').textContent = `共 ${debtItemsCount} 筆負債項目`;
 
-    // MoM change
     const snaps = state.snapshots;
     let momDelta = 0, momPct = 0, momSub = '尚無足夠快照可比較';
     if (snaps.length >= 2) {
@@ -1965,7 +2194,6 @@
     momPctEl.className = 'badge ' + (momDelta > 0 ? 'badge-gain' : momDelta < 0 ? 'badge-loss' : 'badge-neutral');
     document.getElementById('kpi-mom-sub').textContent = momSub;
 
-    // Donut 1: 5 Categories
     const catSegs = CATEGORIES.map(c => ({
       label: c.name,
       value: t.sums[c.key] || 0,
@@ -1974,7 +2202,6 @@
     const compactNet = Math.abs(t.net) >= 10000 ? (t.net / 10000).toFixed(1) + ' 萬' : fmtNT(t.net);
     renderDonut('pie-cat-svg', 'pie-cat-legend', catSegs, '淨資產約', compactNet);
 
-    // Donut 2: 3 Currencies (TWD / USD / JPY)
     const currSegs = ['TWD', 'USD', 'JPY'].map(code => ({
       label: CURR_META[code].name,
       value: t.currSums[code] || 0,
@@ -1983,17 +2210,11 @@
     const compactPos = Math.abs(t.positive) >= 10000 ? (t.positive / 10000).toFixed(1) + ' 萬' : fmtNT(t.positive);
     renderDonut('pie-curr-svg', 'pie-curr-legend', currSegs, '正資產約', compactPos);
 
-    // 5 Category Detail Cards
     renderCategories(t.sums);
-
-    // Trend Chart & Monthly Table
     renderTrendChart();
     renderMonthlyTable();
-
-    // Monthly Breakdown
     renderBreakdown();
 
-    // Footer rates
     document.getElementById('footer-rates').textContent =
       `參考匯率：USD ${state.rates.USD.toFixed(2)} ｜ JPY ${state.rates.JPY.toFixed(4)}`;
   }
@@ -2043,7 +2264,6 @@
       subValHtml = item.currency !== 'TWD' ? `<div class="asset-subval">${fmtOrig(item.amount, item.currency)}</div>` : '';
     }
 
-    // Inline editor WITHOUT any "模式" dropdown
     let editorFields = '';
     if (cat.isStock) {
       const plClass = m.plTwd > 0 ? 'text-gain' : m.plTwd < 0 ? 'text-loss' : '';
@@ -2168,7 +2388,6 @@
     const xOf = i => snaps.length === 1 ? pad.left + cw / 2 : pad.left + (i / (snaps.length - 1)) * cw;
     const yOf = v => pad.top + ch - ((v - minV) / (maxV - minV)) * ch;
 
-    // Grid lines
     let gridHtml = '';
     const ticks = 4;
     for (let i = 0; i <= ticks; i++) {
@@ -2294,7 +2513,6 @@
     if (selectedBreakdownIdx >= pairs.length) selectedBreakdownIdx = 0;
     const pair = pairs[selectedBreakdownIdx];
 
-    // Calculate item-level deltas
     const prevMap = new Map();
     (pair.prev.items || []).forEach(it => prevMap.set(it.id || it.name, it));
     const currMap = new Map();
@@ -2323,7 +2541,6 @@
 
         let netImpact = cVal - pVal;
         if (cat === 'debt') {
-          // Debt decrease is positive for net worth
           netImpact = -(cVal - pVal);
           debtDelta += (cVal - pVal);
         } else if (cat === 'growth') {
@@ -2344,7 +2561,6 @@
         }
       });
     } else {
-      // Fallback using category totals if snapshots have no item list
       investPL = pair.curr.totals.growth - pair.prev.totals.growth;
       cashChange = pair.curr.totals.liquid - pair.prev.totals.liquid;
       goalChange = pair.curr.totals.goal - pair.prev.totals.goal;
@@ -2363,7 +2579,6 @@
     itemDeltas.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
     const maxAbs = itemDeltas.length ? Math.max(...itemDeltas.map(x => Math.abs(x.delta))) : 1;
 
-    // Build plain-language callout summary
     const hints = [];
     if (Math.round(investPL) !== 0) hints.push(`投資損益${investPL > 0 ? '增加' : '減少'} ${fmtNT(Math.abs(investPL))}`);
     if (Math.round(newInjected) !== 0) hints.push(`${newInjected > 0 ? '加碼投入' : '減碼提領'} ${fmtNT(Math.abs(newInjected))}`);
@@ -2428,7 +2643,7 @@
     `;
   }
 
-  // ==================== PAGE 2: CASHFLOW & DCA ====================
+  // ==================== PAGE 2: CASHFLOW, DCA & SAVINGS GOALS ====================
   function getDcaMonthlyAvg(d) {
     if (!d.active) return 0;
     if (d.freq === 'quarterly') return d.amount / 3;
@@ -2485,42 +2700,6 @@
     return null;
   }
 
-  function renderCashflow() {
-    const incomes = state.cashflow.incomes;
-    const expenses = state.cashflow.expenses;
-    const dcas = state.cashflow.dcas;
-
-    const totalInc = incomes.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-    const totalExp = expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-    const activeDcas = dcas.filter(d => d.active);
-    const totalDcaAvg = activeDcas.reduce((s, d) => s + getDcaMonthlyAvg(d), 0);
-    const surplus = totalInc - totalExp - totalDcaAvg;
-    const savingsRate = totalInc > 0 ? ((totalDcaAvg + surplus) / totalInc) * 100 : 0;
-
-    document.getElementById('cf-income-total').textContent = fmtNT(totalInc);
-    document.getElementById('cf-income-count').textContent = `${incomes.length} 筆收入`;
-    document.getElementById('cf-expense-total').textContent = fmtNT(totalExp);
-    document.getElementById('cf-expense-count').textContent = `${expenses.length} 筆支出`;
-    document.getElementById('cf-dca-total').textContent = fmtNT(totalDcaAvg);
-    document.getElementById('cf-dca-count').textContent = `${activeDcas.length} 筆啟用中`;
-
-    const surEl = document.getElementById('cf-surplus-total');
-    surEl.textContent = fmtNT(surplus, surplus < 0);
-    surEl.className = 'metric-value sm ' + (surplus < 0 ? 'text-loss' : '');
-
-    document.getElementById('cf-savings-rate').textContent = savingsRate.toFixed(1) + '%';
-
-    // Income & Expense Lists
-    renderSimpleCfList('income-list', incomes, 'income');
-    renderSimpleCfList('expense-list', expenses, 'expense');
-
-    // DCA Alerts, Timeline & List
-    renderDcaSection();
-
-    // Projection
-    renderProjection(totalDcaAvg, surplus);
-  }
-
   function renderSimpleCfList(elId, list, type) {
     const wrap = document.getElementById(elId);
     if (!list.length) {
@@ -2540,8 +2719,10 @@
 
   function renderDcaSection() {
     const today = getToday();
-    document.getElementById('today-label').textContent =
-      `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+    const todayEl = document.getElementById('today-label');
+    if (todayEl) {
+      todayEl.textContent = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+    }
 
     const dcas = state.cashflow.dcas;
     const warnings = [];
@@ -2554,7 +2735,6 @@
       }
     });
 
-    // Alert Banner
     const alertBox = document.getElementById('dca-alert-container');
     if (warnings.length > 0) {
       alertBox.innerHTML = `
@@ -2574,7 +2754,6 @@
       alertBox.innerHTML = '';
     }
 
-    // 1-31 Timeline
     const curMonth = today.getMonth() + 1;
     const todayDay = today.getDate();
     const tl = document.getElementById('dca-timeline');
@@ -2604,7 +2783,6 @@
     }
     tl.innerHTML = tlHtml;
 
-    // DCA List
     const listWrap = document.getElementById('dca-list');
     if (!dcas.length) {
       listWrap.innerHTML = `<div class="empty-hint">尚無定期定額排程，請點右上角「＋ 新增定期定額」</div>`;
@@ -2650,151 +2828,257 @@
     }).join('');
   }
 
-  // ==================== PROJECTION ====================
-  function renderProjection(monthlyDca, monthlySurplus) {
-    const p = state.projection;
-    document.getElementById('proj-years').value = p.years;
-    document.getElementById('proj-invest-rate').value = p.investRate;
-    document.getElementById('proj-cash-rate').value = p.cashRate;
-    document.getElementById('proj-annual-bonus').value = p.annualBonus;
+  // ==================== SAVINGS GOALS RENDERING ====================
+  function getGoalCurrentAmount(g) {
+    if (g.linkedAssetId) {
+      const asset = state.assets.find(a => a.id === g.linkedAssetId);
+      if (asset) return Math.round(getAssetMetrics(asset).valueTwd);
+    }
+    return Math.round(Number(g.currentAmount) || 0);
+  }
 
-    const t = calcTotals();
-    const startYear = getToday().getFullYear();
-    const years = Math.max(1, Math.min(40, parseInt(p.years, 10) || 10));
-    const rInv = (Number(p.investRate) || 0) / 100;
-    const rCash = (Number(p.cashRate) || 0) / 100;
-    const bonus = Math.max(0, Number(p.annualBonus) || 0);
+  function formatMonthsDuration(months) {
+    if (months <= 0) return '已達標';
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    if (y > 0 && m > 0) return `${y} 年 ${m} 個月`;
+    if (y > 0) return `${y} 年`;
+    return `${m} 個月`;
+  }
 
-    let investPool = t.sums.growth;
-    let cashPool = t.net - t.sums.growth;
-    let principalTotal = t.net;
+  function addMonthsToNow(months) {
+    const d = getToday();
+    const t = new Date(d.getFullYear(), d.getMonth() + months, 1);
+    return `${t.getFullYear()}/${String(t.getMonth() + 1).padStart(2, '0')}`;
+  }
 
-    const series = [{
-      yr: 0,
-      calYear: startYear,
-      principal: Math.round(principalTotal),
-      compound: Math.round(t.net),
-      gain: 0
-    }];
+  function monthsUntilDeadline(ymStr) {
+    if (!ymStr || !/^\d{4}-\d{2}$/.test(ymStr)) return null;
+    const parts = ymStr.split('-').map(Number);
+    const today = getToday();
+    return (parts[0] - today.getFullYear()) * 12 + (parts[1] - (today.getMonth() + 1));
+  }
 
-    for (let yr = 1; yr <= years; yr++) {
-      for (let m = 0; m < 12; m++) {
-        investPool = investPool * (1 + rInv / 12) + monthlyDca;
-        cashPool = cashPool * (1 + rCash / 12) + monthlySurplus;
-        principalTotal += monthlyDca + monthlySurplus;
+  function renderGoalsSection(monthlySurplus) {
+    const goals = state.goals || [];
+    const checkBox = document.getElementById('goal-surplus-check');
+    const gridWrap = document.getElementById('goals-grid-wrap');
+
+    // Sum monthly deposit of IN-PROGRESS goals
+    let activeMonthlyPlanned = 0;
+    goals.forEach(g => {
+      const curr = getGoalCurrentAmount(g);
+      if (curr < g.targetAmount) {
+        activeMonthlyPlanned += (Number(g.monthlyDeposit) || 0);
       }
-      investPool += bonus;
-      principalTotal += bonus;
-      const compound = investPool + cashPool;
-      series.push({
-        yr,
-        calYear: startYear + yr,
-        principal: Math.round(principalTotal),
-        compound: Math.round(compound),
-        gain: Math.round(compound - principalTotal)
-      });
-    }
+    });
 
-    // Draw Dual-Curve SVG Chart
-    const box = document.getElementById('proj-chart-box');
-    const W = 1040, H = 260;
-    const pad = { top: 28, right: 32, bottom: 38, left: 78 };
-    const cw = W - pad.left - pad.right;
-    const ch = H - pad.top - pad.bottom;
+    const isOver = activeMonthlyPlanned > monthlySurplus;
+    const allocPct = monthlySurplus > 0 ? Math.min(100, (activeMonthlyPlanned / monthlySurplus) * 100) : (activeMonthlyPlanned > 0 ? 100 : 0);
+    const freeLeft = monthlySurplus - activeMonthlyPlanned;
 
-    const allVals = series.flatMap(s => [s.principal, s.compound]);
-    let minV = Math.min(...allVals, 0);
-    let maxV = Math.max(...allVals);
-    if (maxV <= minV) maxV = minV + 100000;
-    const range = maxV - minV;
-    minV = Math.max(0, minV - range * 0.08);
-    maxV = maxV + range * 0.12;
-
-    const xOf = i => pad.left + (i / (series.length - 1)) * cw;
-    const yOf = v => pad.top + ch - ((v - minV) / (maxV - minV)) * ch;
-
-    let grid = '';
-    for (let i = 0; i <= 4; i++) {
-      const v = minV + ((maxV - minV) * i) / 4;
-      const y = yOf(v);
-      const label = Math.abs(v) >= 10000 ? Math.round(v / 10000).toLocaleString('zh-TW') + '萬' : Math.round(v).toLocaleString('zh-TW');
-      grid += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EAE4DA" stroke-dasharray="4 4" />`;
-      grid += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="#8C8379" font-size="11.5">${label}</text>`;
-    }
-
-    const compD = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(s.compound).toFixed(1)}`).join(' ');
-    const prinD = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(s.principal).toFixed(1)}`).join(' ');
-    const areaD = `${compD} L ${xOf(series.length - 1).toFixed(1)} ${(pad.top + ch).toFixed(1)} L ${xOf(0).toFixed(1)} ${(pad.top + ch).toFixed(1)} Z`;
-
-    const step = series.length > 14 ? Math.ceil(series.length / 10) : 1;
-    const xLabels = series.map((s, i) => {
-      if (i !== 0 && i !== series.length - 1 && i % step !== 0) return '';
-      return `<text x="${xOf(i)}" y="${H - 12}" text-anchor="middle" fill="#7A7269" font-size="11.5" font-weight="600">${s.calYear}</text>`;
-    }).join('');
-
-    const dots = series.map((s, i) => {
-      const tip = `${s.calYear} 年（第 ${s.yr} 年）<br>複利推算：${fmtNT(s.compound)}<br>單純本金：${fmtNT(s.principal)}<br>複利收益：${fmtNT(s.gain, true)}`;
-      return `
-        <g class="proj-pt" data-tip="${escapeHtml(tip)}" data-x="${xOf(i)}" data-y="${yOf(s.compound)}" style="cursor:pointer;">
-          <circle cx="${xOf(i)}" cy="${yOf(s.compound)}" r="12" fill="transparent" />
-          <circle cx="${xOf(i)}" cy="${yOf(s.compound)}" r="4" fill="#fff" stroke="#89A08E" stroke-width="2.5" />
-        </g>
-      `;
-    }).join('');
-
-    box.innerHTML = `
-      <div style="display:flex;gap:16px;font-size:12.5px;color:var(--text-sub);margin-bottom:6px;flex-wrap:wrap;">
-        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:3px;background:#89A08E;display:inline-block;"></span>複利推算淨資產</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:3px;background:#A49B91;display:inline-block;border-top:2px dashed #A49B91;"></span>單純累積本金（無報酬）</span>
+    checkBox.innerHTML = `
+      <div class="surplus-check-box ${isOver ? 'over' : ''}">
+        <div class="surplus-check-top">
+          <div>
+            <strong>本月現金結餘分配檢核：</strong>
+            進行中目標共需每月存入 <strong class="tabular">${fmtNT(activeMonthlyPlanned)}</strong> ／ 可用現金結餘 <strong class="tabular">${fmtNT(monthlySurplus)}</strong>
+          </div>
+          <div class="${isOver ? 'text-warn' : 'text-done'}" style="font-weight:700;">
+            ${isOver
+              ? `⚠️ 超出結餘 ${fmtNT(Math.abs(freeLeft))}，建議微調每月存入額或支出`
+              : `✓ 尚有彈性餘裕 ${fmtNT(freeLeft)} / 月`}
+          </div>
+        </div>
+        <div class="surplus-bar-track">
+          <div class="surplus-bar-fill ${isOver ? 'over' : ''}" style="width:${allocPct.toFixed(1)}%;"></div>
+        </div>
       </div>
-      <div class="chart-tooltip" id="proj-tooltip"></div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-        <defs>
-          <linearGradient id="projGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#89A08E" stop-opacity="0.26" />
-            <stop offset="100%" stop-color="#89A08E" stop-opacity="0.02" />
-          </linearGradient>
-        </defs>
-        ${grid}
-        <path d="${areaD}" fill="url(#projGrad)" />
-        <path d="${prinD}" fill="none" stroke="#A49B91" stroke-width="2.2" stroke-dasharray="6 5" />
-        <path d="${compD}" fill="none" stroke="#89A08E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        ${xLabels}
-        ${dots}
-      </svg>
     `;
-    bindSvgTooltips(box, 'proj-tooltip', '.proj-pt', W, H);
 
-    // Milestones
-    const targets = [...new Set([1, 3, 5, years].filter(y => y <= years))];
-    const msWrap = document.getElementById('proj-milestones');
-    msWrap.innerHTML = targets.map(y => {
-      const s = series[y];
-      return `
-        <div class="milestone-card">
-          <div class="milestone-yr">${s.calYear} 年（${y} 年後）</div>
-          <div class="milestone-val">${fmtNT(s.compound)}</div>
-          <div class="milestone-diff">複利收益 <span class="text-gain">${fmtNT(s.gain, true)}</span></div>
+    if (!goals.length) {
+      gridWrap.innerHTML = `<div class="empty-hint">尚未設定任何存錢目標，點擊右上角「＋ 新增存錢目標」開始規劃買房、旅遊或緊急預備金吧！</div>`;
+      return;
+    }
+
+    gridWrap.innerHTML = `<div class="goals-grid">${goals.map(g => renderGoalCard(g)).join('')}</div>`;
+  }
+
+  function renderGoalCard(g) {
+    const linkedAsset = g.linkedAssetId ? state.assets.find(a => a.id === g.linkedAssetId) : null;
+    const current = getGoalCurrentAmount(g);
+    const target = Math.max(1, Number(g.targetAmount) || 1);
+    const monthly = Math.max(0, Number(g.monthlyDeposit) || 0);
+    const remaining = Math.max(0, target - current);
+    const pct = Math.min(100, (current / target) * 100);
+    const isDone = remaining === 0;
+
+    let etaText = '—';
+    let etaDate = '—';
+    let baseMonths = null;
+    if (isDone) {
+      etaText = '已達標';
+      etaDate = '恭喜完成';
+      baseMonths = 0;
+    } else if (monthly > 0) {
+      baseMonths = Math.ceil(remaining / monthly);
+      etaText = formatMonthsDuration(baseMonths);
+      etaDate = addMonthsToNow(baseMonths);
+    } else {
+      etaText = '未設月存';
+      etaDate = '請填每月存入';
+    }
+
+    // Deadline reverse calculation
+    let deadlineHtml = '';
+    if (!isDone && g.deadline) {
+      const mLeft = monthsUntilDeadline(g.deadline);
+      const dlLabel = g.deadline.replace('-', '/');
+      if (mLeft === null) {
+        deadlineHtml = '';
+      } else if (mLeft <= 0) {
+        deadlineHtml = `<div class="goal-deadline-box tight">期望達成日 <strong>${dlLabel}</strong> 已屆滿，尚差 <strong>${fmtNT(remaining)}</strong>。</div>`;
+      } else {
+        const reqMonthly = Math.ceil(remaining / mLeft);
+        if (monthly >= reqMonthly) {
+          deadlineHtml = `<div class="goal-deadline-box on-track">✓ 期望 <strong>${dlLabel}</strong>（剩 ${mLeft} 個月）達標：每月至少需存 <strong>${fmtNT(reqMonthly)}</strong>，目前進度超前／符合計畫！</div>`;
+        } else {
+          deadlineHtml = `<div class="goal-deadline-box tight">⏱ 期望 <strong>${dlLabel}</strong>（剩 ${mLeft} 個月）達標：每月至少需存 <strong>${fmtNT(reqMonthly)}</strong>（目前每月還差 <strong>${fmtNT(reqMonthly - monthly)}</strong>）。</div>`;
+        }
+      }
+    }
+
+    // Accelerator simulator for active goals
+    let simHtml = '';
+    if (!isDone) {
+      const activeSim = goalSimState[g.id] || 'monthly2k';
+      let simResultText = '';
+      if (activeSim === 'monthly2k') {
+        const newM = monthly + 2000;
+        const newMonths = Math.ceil(remaining / newM);
+        const saved = baseMonths !== null ? Math.max(0, baseMonths - newMonths) : 0;
+        simResultText = baseMonths !== null
+          ? `若每月多存 NT$ 2,000（變為 ${fmtNT(newM)}/月）：預計 ${addMonthsToNow(newMonths)} 達標，<strong>提早 ${saved} 個月</strong>！`
+          : `若開始每月存入 NT$ 2,000：預計 <strong>${formatMonthsDuration(newMonths)}</strong>（${addMonthsToNow(newMonths)}）達標！`;
+      } else if (activeSim === 'monthly5k') {
+        const newM = monthly + 5000;
+        const newMonths = Math.ceil(remaining / newM);
+        const saved = baseMonths !== null ? Math.max(0, baseMonths - newMonths) : 0;
+        simResultText = baseMonths !== null
+          ? `若每月多存 NT$ 5,000（變為 ${fmtNT(newM)}/月）：預計 ${addMonthsToNow(newMonths)} 達標，<strong>提早 ${saved} 個月</strong>！`
+          : `若開始每月存入 NT$ 5,000：預計 <strong>${formatMonthsDuration(newMonths)}</strong>（${addMonthsToNow(newMonths)}）達標！`;
+      } else if (activeSim === 'bonus30k') {
+        const newRem = Math.max(0, remaining - 30000);
+        if (newRem === 0) {
+          simResultText = `若單筆投入獎金 NT$ 30,000：<strong>立刻達標！</strong>`;
+        } else if (monthly > 0) {
+          const newMonths = Math.ceil(newRem / monthly);
+          const saved = Math.max(0, baseMonths - newMonths);
+          simResultText = `若單筆投入獎金 NT$ 30,000：預計 ${addMonthsToNow(newMonths)} 達標，<strong>提早 ${saved} 個月</strong>！`;
+        } else {
+          simResultText = `若單筆投入獎金 NT$ 30,000：距離目標縮減為 <strong>${fmtNT(newRem)}</strong>。`;
+        }
+      }
+
+      simHtml = `
+        <div class="goal-sim-box">
+          <div class="goal-sim-title">⚡ 提早達標加速試算</div>
+          <div class="goal-sim-btns">
+            <button class="sim-chip ${activeSim === 'monthly2k' ? 'active' : ''}" onclick="setGoalSim('${g.id}', 'monthly2k')">+NT$ 2,000/月</button>
+            <button class="sim-chip ${activeSim === 'monthly5k' ? 'active' : ''}" onclick="setGoalSim('${g.id}', 'monthly5k')">+NT$ 5,000/月</button>
+            <button class="sim-chip ${activeSim === 'bonus30k' ? 'active' : ''}" onclick="setGoalSim('${g.id}', 'bonus30k')">單筆獎金 +NT$ 30,000</button>
+          </div>
+          <div class="goal-sim-result">${simResultText}</div>
         </div>
       `;
-    }).join('');
+    }
 
-    // Yearly Table
-    const tbody = document.getElementById('proj-table-body');
-    const baseNet = series[0].compound;
-    tbody.innerHTML = series.map(s => {
-      const growth = s.compound - baseNet;
-      return `
-        <tr>
-          <td style="font-weight:700;">${s.calYear} 年</td>
-          <td>${s.yr === 0 ? '今年（起點）' : `第 ${s.yr} 年`}</td>
-          <td>${fmtNT(s.principal)}</td>
-          <td style="font-weight:700;">${fmtNT(s.compound)}</td>
-          <td class="${s.gain > 0 ? 'text-gain' : ''}">${fmtNT(s.gain, s.gain !== 0)}</td>
-          <td class="${growth > 0 ? 'text-gain' : ''}">${s.yr === 0 ? '—' : fmtNT(growth, true)}</td>
-        </tr>
-      `;
-    }).join('');
+    const modeBadge = linkedAsset
+      ? `<span class="badge badge-link">🔗 連動：${escapeHtml(linkedAsset.name)}</span>`
+      : `<span class="badge badge-neutral">手動累積</span>`;
+
+    return `
+      <div class="goal-card ${isDone ? 'completed' : ''}">
+        <div class="goal-head">
+          <div>
+            <div class="goal-title-row">
+              <span>${escapeHtml(g.name)}</span>
+              ${isDone ? `<span class="badge badge-done">🎉 已達標</span>` : modeBadge}
+            </div>
+            ${g.note ? `<div class="goal-note">${escapeHtml(g.note)}</div>` : ''}
+          </div>
+          <div class="goal-actions">
+            ${!linkedAsset && !isDone ? `<button class="btn btn-sage btn-xs" onclick="openQuickDeposit('${g.id}')">＋快速存入</button>` : ''}
+            <button class="btn btn-xs" onclick="openGoalModal('${g.id}')">編輯</button>
+            <button class="btn btn-ghost btn-xs" onclick="askDeleteGoal('${g.id}')">刪除</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="goal-progress-head">
+            <span>已存 <strong>${fmtNT(current)}</strong> ／ 目標 <strong>${fmtNT(target)}</strong></span>
+            <strong class="${isDone ? 'text-done' : ''}">${pct.toFixed(1)}%</strong>
+          </div>
+          <div class="goal-progress-track">
+            <div class="goal-progress-fill" style="width:${pct.toFixed(1)}%;"></div>
+          </div>
+        </div>
+
+        <div class="goal-stats-grid">
+          <div class="goal-stat">
+            <div class="goal-stat-lbl">距離目標還差</div>
+            <div class="goal-stat-val ${isDone ? 'text-done' : ''}">${fmtNT(remaining)}</div>
+          </div>
+          <div class="goal-stat">
+            <div class="goal-stat-lbl">每月預計存入</div>
+            <div class="goal-stat-val">${fmtNT(monthly)}</div>
+          </div>
+          <div class="goal-stat">
+            <div class="goal-stat-lbl">預估達成時間</div>
+            <div class="goal-stat-val">${etaText} <span style="font-size:11px;font-weight:600;color:var(--text-sub);display:block;">${etaDate}</span></div>
+          </div>
+        </div>
+
+        ${deadlineHtml}
+        ${simHtml}
+
+        <div class="goal-footer-row">
+          <span>${linkedAsset ? `餘額自動同步第一頁「${escapeHtml(linkedAsset.name)}」` : '手動模式：可隨時點擊「＋快速存入」記錄本月存款'}</span>
+          ${isDone && !linkedAsset ? `<span class="text-done" style="font-weight:700;">已達成 100% 目標！</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCashflow() {
+    const incomes = state.cashflow.incomes;
+    const expenses = state.cashflow.expenses;
+    const dcas = state.cashflow.dcas;
+
+    const totalInc = incomes.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const totalExp = expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const activeDcas = dcas.filter(d => d.active);
+    const totalDcaAvg = activeDcas.reduce((s, d) => s + getDcaMonthlyAvg(d), 0);
+    const surplus = totalInc - totalExp - totalDcaAvg;
+    const savingsRate = totalInc > 0 ? ((totalDcaAvg + surplus) / totalInc) * 100 : 0;
+
+    document.getElementById('cf-income-total').textContent = fmtNT(totalInc);
+    document.getElementById('cf-income-count').textContent = `${incomes.length} 筆收入`;
+    document.getElementById('cf-expense-total').textContent = fmtNT(totalExp);
+    document.getElementById('cf-expense-count').textContent = `${expenses.length} 筆支出`;
+    document.getElementById('cf-dca-total').textContent = fmtNT(totalDcaAvg);
+    document.getElementById('cf-dca-count').textContent = `${activeDcas.length} 筆啟用中`;
+
+    const surEl = document.getElementById('cf-surplus-total');
+    surEl.textContent = fmtNT(surplus, surplus < 0);
+    surEl.className = 'metric-value sm ' + (surplus < 0 ? 'text-loss' : '');
+
+    document.getElementById('cf-savings-rate').textContent = savingsRate.toFixed(1) + '%';
+
+    renderSimpleCfList('income-list', incomes, 'income');
+    renderSimpleCfList('expense-list', expenses, 'expense');
+    renderDcaSection();
+    renderGoalsSection(surplus);
   }
 
   function renderAll() {
@@ -2803,20 +3087,20 @@
   }
 
   // ==================== GLOBAL HANDLERS ====================
-  window.switchTab = function(tab) {
+  function switchTab(tab) {
     document.getElementById('page-overview').classList.toggle('active', tab === 'overview');
     document.getElementById('page-cashflow').classList.toggle('active', tab === 'cashflow');
     document.getElementById('tab-overview').classList.toggle('active', tab === 'overview');
     document.getElementById('tab-cashflow').classList.toggle('active', tab === 'cashflow');
     renderAll();
-  };
+  }
 
-  window.toggleAssetEditor = function(id) {
+  function toggleAssetEditor(id) {
     openAssetId = (openAssetId === id) ? null : id;
     renderOverview();
-  };
+  }
 
-  window.addAsset = function(catKey) {
+  function addAsset(catKey) {
     const isStock = catKey === 'growth';
     const newItem = isStock
       ? { id: uid('stk'), category: 'growth', name: '新股票 / ETF', currency: 'TWD', costPrice: 100, shares: 1000, currentPrice: 100, note: '' }
@@ -2826,9 +3110,9 @@
     saveState();
     renderAll();
     showToast('已新增項目，請填寫明細');
-  };
+  }
 
-  window.updateAssetField = function(id, field, val) {
+  function updateAssetField(id, field, val) {
     const item = state.assets.find(a => a.id === id);
     if (!item) return;
     if (['amount', 'costPrice', 'shares', 'currentPrice'].includes(field)) {
@@ -2838,45 +3122,43 @@
     }
     saveState();
     renderAll();
-  };
+  }
 
-  window.askDeleteAsset = function(id) {
+  function askDeleteAsset(id) {
     const item = state.assets.find(a => a.id === id);
     if (!item) return;
     openConfirm('刪除資產項目', `確定要刪除「${item.name}」嗎？此動作無法復原。`, () => {
       state.assets = state.assets.filter(a => a.id !== id);
       if (openAssetId === id) openAssetId = null;
+      // Clear any goal links referencing this asset
+      (state.goals || []).forEach(g => {
+        if (g.linkedAssetId === id) g.linkedAssetId = '';
+      });
       saveState();
       renderAll();
       showToast('已刪除項目');
     });
-  };
+  }
 
-  window.toggleMonthlyTable = function() {
+  function toggleMonthlyTable() {
     monthlyTableOpen = !monthlyTableOpen;
     document.getElementById('monthly-table-wrap').classList.toggle('open', monthlyTableOpen);
     document.getElementById('btn-toggle-monthly').textContent = monthlyTableOpen ? '收起 ▴' : '展開 ▾';
-  };
+  }
 
-  window.toggleProjTable = function() {
-    projTableOpen = !projTableOpen;
-    document.getElementById('proj-table-wrap').classList.toggle('open', projTableOpen);
-    document.getElementById('btn-toggle-proj').textContent = projTableOpen ? '收起 ▴' : '展開 ▾';
-  };
-
-  window.changeBreakdownPair = function(idx) {
+  function changeBreakdownPair(idx) {
     selectedBreakdownIdx = parseInt(idx, 10) || 0;
     renderBreakdown();
-  };
+  }
 
   // Rate Modal
-  window.openRateModal = function() {
+  function openRateModal() {
     document.getElementById('rate-usd').value = state.rates.USD;
     document.getElementById('rate-jpy').value = state.rates.JPY;
     openModal('modal-rate');
-  };
+  }
 
-  window.saveRates = function() {
+  function saveRates() {
     const usd = Number(document.getElementById('rate-usd').value);
     const jpy = Number(document.getElementById('rate-jpy').value);
     if (!(usd > 0) || !(jpy > 0)) {
@@ -2889,10 +3171,10 @@
     closeModal('modal-rate');
     renderAll();
     showToast('匯率已更新');
-  };
+  }
 
   // Snapshot Modal
-  window.openSnapshotModal = function() {
+  function openSnapshotModal() {
     const d = getToday();
     const ym = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}`;
     document.getElementById('snap-month').value = ym;
@@ -2902,9 +3184,9 @@
       <div style="margin-top:4px;">淨資產：<strong>${fmtNT(t.net)}</strong>（流動性 ${fmtNT(t.sums.liquid)} ｜ 成長性 ${fmtNT(t.sums.growth)} ｜ 保障性 ${fmtNT(t.sums.protect)} ｜ 目標性 ${fmtNT(t.sums.goal)} ｜ 負債 ${fmtNT(t.sums.debt)}）</div>
     `;
     openModal('modal-snapshot');
-  };
+  }
 
-  window.saveSnapshot = function() {
+  function saveSnapshot() {
     const month = document.getElementById('snap-month').value.trim();
     if (!/^\d{4}\/\d{2}$/.test(month)) {
       showToast('月份格式請輸入 YYYY/MM（例如 2026/12）');
@@ -2941,9 +3223,9 @@
     closeModal('modal-snapshot');
     renderAll();
     showToast(`已儲存 ${month} 快照`);
-  };
+  }
 
-  window.askDeleteSnapshot = function(month) {
+  function askDeleteSnapshot(month) {
     openConfirm('刪除月度快照', `確定要刪除 ${month} 的歷史快照嗎？`, () => {
       state.snapshots = state.snapshots.filter(s => s.month !== month);
       selectedBreakdownIdx = 0;
@@ -2951,10 +3233,10 @@
       renderAll();
       showToast(`已刪除 ${month} 快照`);
     });
-  };
+  }
 
   // Backup / Restore
-  window.openBackupModal = function() {
+  function openBackupModal() {
     clearPendingRestore();
     document.getElementById('backup-code-input').value = '';
     document.getElementById('backup-file-input').value = '';
@@ -2962,11 +3244,11 @@
     document.getElementById('backup-status-box').innerHTML = `
       <div>上次備份時間：<strong>${escapeHtml(lastTxt)}</strong></div>
       <div style="margin-top:4px;color:var(--text-sub);">
-        目前資料：資產 ${state.assets.length} 筆 ｜ 快照 ${state.snapshots.length} 期 ｜ 固定收支 ${state.cashflow.incomes.length + state.cashflow.expenses.length} 筆 ｜ 定期定額 ${state.cashflow.dcas.length} 筆
+        目前資料：資產 ${state.assets.length} 筆 ｜ 快照 ${state.snapshots.length} 期 ｜ 固定收支 ${state.cashflow.incomes.length + state.cashflow.expenses.length} 筆 ｜ 定期定額 ${state.cashflow.dcas.length} 筆 ｜ 存錢目標 ${(state.goals || []).length} 筆
       </div>
     `;
     openModal('modal-backup');
-  };
+  }
 
   function buildBackupPayload() {
     const now = new Date();
@@ -2980,7 +3262,7 @@
     };
   }
 
-  window.downloadBackupFile = function() {
+  function downloadBackupFile() {
     const payload = buildBackupPayload();
     const d = getToday();
     const fn = `資產管理備份_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
@@ -2995,9 +3277,9 @@
     URL.revokeObjectURL(url);
     openBackupModal();
     showToast('已下載備份檔案');
-  };
+  }
 
-  window.copyBackupCode = function() {
+  function copyBackupCode() {
     const payload = buildBackupPayload();
     const text = JSON.stringify(payload);
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3008,7 +3290,7 @@
     } else {
       fallbackCopy(text);
     }
-  };
+  }
 
   function fallbackCopy(text) {
     const ta = document.createElement('textarea');
@@ -3033,10 +3315,11 @@
       const expAt = parsed.exportedAt || '未知時間';
       const snCnt = pendingRestoreData.snapshots.length;
       const dcaCnt = pendingRestoreData.cashflow.dcas.length;
+      const goalCnt = (pendingRestoreData.goals || []).length;
       document.getElementById('backup-preview-text').innerHTML = `
         <strong>解析成功！準備還原以下資料：</strong><br>
         備份時間：${escapeHtml(expAt)}<br>
-        資產 ${pendingRestoreData.assets.length} 筆 ｜ 快照 ${snCnt} 期 ｜ 定期定額 ${dcaCnt} 筆
+        資產 ${pendingRestoreData.assets.length} 筆 ｜ 快照 ${snCnt} 期 ｜ 定期定額 ${dcaCnt} 筆 ｜ 存錢目標 ${goalCnt} 筆
       `;
       document.getElementById('backup-restore-preview').classList.add('open');
     } catch (e) {
@@ -3044,26 +3327,26 @@
     }
   }
 
-  window.handleBackupFile = function(event) {
+  function handleBackupFile(event) {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = e => previewRestorePayload(e.target.result);
     reader.readAsText(file, 'utf-8');
-  };
+  }
 
-  window.parsePastedBackup = function() {
+  function parsePastedBackup() {
     const txt = document.getElementById('backup-code-input').value.trim();
     if (!txt) { showToast('請先貼上備份碼'); return; }
     previewRestorePayload(txt);
-  };
+  }
 
-  window.clearPendingRestore = function() {
+  function clearPendingRestore() {
     pendingRestoreData = null;
     document.getElementById('backup-restore-preview').classList.remove('open');
-  };
+  }
 
-  window.confirmRestoreBackup = function() {
+  function confirmRestoreBackup() {
     if (!pendingRestoreData) return;
     state = pendingRestoreData;
     openAssetId = null;
@@ -3073,10 +3356,10 @@
     closeModal('modal-backup');
     renderAll();
     showToast('已成功還原備份資料！');
-  };
+  }
 
   // Cashflow Handlers
-  window.addCashflowItem = function(type) {
+  function addCashflowItem(type) {
     const nameEl = document.getElementById(`new-${type}-name`);
     const amtEl = document.getElementById(`new-${type}-amt`);
     const name = nameEl.value.trim();
@@ -3092,23 +3375,23 @@
     saveState();
     renderCashflow();
     showToast('已新增項目');
-  };
+  }
 
-  window.deleteCashflowItem = function(type, id) {
+  function deleteCashflowItem(type, id) {
     if (type === 'income') state.cashflow.incomes = state.cashflow.incomes.filter(x => x.id !== id);
     else state.cashflow.expenses = state.cashflow.expenses.filter(x => x.id !== id);
     saveState();
     renderCashflow();
-  };
+  }
 
   // DCA Modal & Handlers
-  window.toggleDcaFreqFields = function() {
+  function toggleDcaFreqFields() {
     const f = document.getElementById('dca-freq').value;
     document.getElementById('dca-quarter-wrap').style.display = f === 'quarterly' ? 'flex' : 'none';
     document.getElementById('dca-year-wrap').style.display = f === 'yearly' ? 'flex' : 'none';
-  };
+  }
 
-  window.openDcaModal = function(editId = null) {
+  function openDcaModal(editId) {
     const liqAccounts = state.assets.filter(a => a.category === 'liquid');
     const accSel = document.getElementById('dca-account');
     accSel.innerHTML = `<option value="">（不綁定帳戶）</option>` + liqAccounts.map(a =>
@@ -3138,9 +3421,9 @@
 
     toggleDcaFreqFields();
     openModal('modal-dca');
-  };
+  }
 
-  window.saveDcaItem = function() {
+  function saveDcaItem() {
     const editId = document.getElementById('dca-edit-id').value;
     const name = document.getElementById('dca-name').value.trim();
     const amount = Number(document.getElementById('dca-amount').value);
@@ -3173,82 +3456,216 @@
     closeModal('modal-dca');
     renderCashflow();
     showToast(editId ? '已更新定期定額排程' : '已新增定期定額排程');
-  };
+  }
 
-  window.toggleDcaActive = function(id) {
+  function toggleDcaActive(id) {
     const d = state.cashflow.dcas.find(x => x.id === id);
     if (!d) return;
     d.active = !d.active;
     saveState();
     renderCashflow();
-  };
+  }
 
-  window.deleteDcaItem = function(id) {
+  function deleteDcaItem(id) {
     state.cashflow.dcas = state.cashflow.dcas.filter(x => x.id !== id);
     saveState();
     renderCashflow();
     showToast('已刪除排程');
-  };
+  }
 
-  window.updateProjSetting = function(key, val) {
-    const num = Number(val);
-    if (isNaN(num)) return;
-    state.projection[key] = num;
+  // Savings Goals Modal & Handlers
+  function toggleGoalLinkField() {
+    const linked = document.getElementById('goal-linked-asset').value;
+    document.getElementById('goal-current-wrap').style.display = linked ? 'none' : 'flex';
+  }
+
+  function openGoalModal(editId) {
+    const linkable = state.assets.filter(a => a.category === 'goal' || a.category === 'liquid');
+    const sel = document.getElementById('goal-linked-asset');
+    sel.innerHTML = `<option value="">手動輸入已存金額（支援＋快速存入）</option>` + linkable.map(a => {
+      const catName = a.category === 'goal' ? '目標性' : '流動性';
+      return `<option value="${a.id}">[${catName}] ${escapeHtml(a.name)}（目前 ${fmtNT(getAssetMetrics(a).valueTwd)}）</option>`;
+    }).join('');
+
+    const g = editId ? (state.goals || []).find(x => x.id === editId) : null;
+    document.getElementById('goal-modal-title').textContent = g ? '編輯存錢目標' : '新增存錢目標';
+    document.getElementById('goal-edit-id').value = g ? g.id : '';
+    document.getElementById('goal-name').value = g ? g.name : '';
+    document.getElementById('goal-target').value = g ? g.targetAmount : '';
+    document.getElementById('goal-monthly').value = g ? g.monthlyDeposit : '';
+    document.getElementById('goal-linked-asset').value = g ? (g.linkedAssetId || '') : '';
+    document.getElementById('goal-current').value = g ? g.currentAmount : 0;
+    document.getElementById('goal-deadline').value = g ? (g.deadline || '') : '';
+    document.getElementById('goal-note').value = g ? (g.note || '') : '';
+
+    toggleGoalLinkField();
+    openModal('modal-goal');
+  }
+
+  function saveGoalItem() {
+    const editId = document.getElementById('goal-edit-id').value;
+    const name = document.getElementById('goal-name').value.trim();
+    const targetAmount = Number(document.getElementById('goal-target').value);
+    const monthlyDeposit = Math.max(0, Number(document.getElementById('goal-monthly').value) || 0);
+    const linkedAssetId = document.getElementById('goal-linked-asset').value;
+    const currentAmount = Math.max(0, Number(document.getElementById('goal-current').value) || 0);
+    const deadline = document.getElementById('goal-deadline').value.trim();
+    const note = document.getElementById('goal-note').value.trim();
+
+    if (!name || !(targetAmount > 0)) {
+      showToast('請輸入目標名稱與大於 0 的目標金額');
+      return;
+    }
+
+    if (!Array.isArray(state.goals)) state.goals = [];
+    if (editId) {
+      const idx = state.goals.findIndex(x => x.id === editId);
+      if (idx >= 0) {
+        state.goals[idx] = Object.assign({}, state.goals[idx], {
+          name, targetAmount, monthlyDeposit, linkedAssetId, currentAmount, deadline, note
+        });
+      }
+    } else {
+      state.goals.push({
+        id: uid('sg'), name, targetAmount, monthlyDeposit, linkedAssetId, currentAmount, deadline, note
+      });
+    }
     saveState();
+    closeModal('modal-goal');
     renderCashflow();
-  };
+    showToast(editId ? '已更新存錢目標' : '已新增存錢目標');
+  }
+
+  function askDeleteGoal(id) {
+    const g = (state.goals || []).find(x => x.id === id);
+    if (!g) return;
+    openConfirm('刪除存錢目標', `確定要刪除存錢目標「${g.name}」嗎？`, () => {
+      state.goals = (state.goals || []).filter(x => x.id !== id);
+      delete goalSimState[id];
+      saveState();
+      renderCashflow();
+      showToast('已刪除存錢目標');
+    });
+  }
+
+  function setGoalSim(goalId, simType) {
+    goalSimState[goalId] = simType;
+    renderCashflow();
+  }
+
+  function openQuickDeposit(goalId) {
+    const g = (state.goals || []).find(x => x.id === goalId);
+    if (!g) return;
+    document.getElementById('deposit-goal-id').value = g.id;
+    document.getElementById('deposit-modal-title').textContent = `快速存入：${g.name}`;
+    document.getElementById('deposit-goal-info').textContent =
+      `目前已存 ${fmtNT(g.currentAmount)} ／ 目標 ${fmtNT(g.targetAmount)}（尚差 ${fmtNT(Math.max(0, g.targetAmount - g.currentAmount))}）`;
+    document.getElementById('deposit-amount').value = g.monthlyDeposit > 0 ? g.monthlyDeposit : 5000;
+    openModal('modal-deposit');
+  }
+
+  function confirmQuickDeposit() {
+    const id = document.getElementById('deposit-goal-id').value;
+    const amt = Number(document.getElementById('deposit-amount').value);
+    if (!(amt > 0)) {
+      showToast('請輸入大於 0 的存入金額');
+      return;
+    }
+    const g = (state.goals || []).find(x => x.id === id);
+    if (!g) return;
+    g.currentAmount = (Number(g.currentAmount) || 0) + amt;
+    saveState();
+    closeModal('modal-deposit');
+    renderCashflow();
+    if (g.currentAmount >= g.targetAmount) {
+      showToast(`🎉 恭喜！「${g.name}」已正式達標！`);
+    } else {
+      showToast(`已存入 ${fmtNT(amt)} 至「${g.name}」`);
+    }
+  }
 
   // Reset & Confirm Modal
-  window.openConfirm = function(title, msg, cb) {
+  function openConfirm(title, msg, cb) {
     document.getElementById('confirm-title').textContent = title;
     document.getElementById('confirm-message').textContent = msg;
     confirmCallback = cb;
     openModal('modal-confirm');
-  };
+  }
 
-  window.runConfirmAction = function() {
+  function runConfirmAction() {
     const cb = confirmCallback;
     confirmCallback = null;
     closeModal('modal-confirm');
     if (typeof cb === 'function') cb();
-  };
+  }
 
-  window.askReset = function() {
+  function askReset() {
     openConfirm(
       '重設為範例資料',
-      '確定要將所有資產、歷史快照與收支設定重設為預設範例資料嗎？建議先使用「備份 / 還原」保存目前資料。',
+      '確定要將所有資產、歷史快照、收支與存錢目標重設為預設範例資料嗎？建議先使用「備份 / 還原」保存目前資料。',
       confirmReset
     );
-  };
+  }
 
-  window.confirmReset = function() {
+  function confirmReset() {
     state = createDefaultState();
     openAssetId = null;
     selectedBreakdownIdx = 0;
+    goalSimState = {};
     saveState();
     renderAll();
     showToast('已重設為預設範例資料');
-  };
+  }
 
   // Modal utilities
-  window.openModal = function(id) {
+  function openModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add('open');
-  };
+  }
 
-  window.closeModal = function(id) {
+  function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.remove('open');
-  };
+  }
 
-  window.backdropClose = function(e, id) {
+  function backdropClose(e, id) {
     if (e.target && e.target.id === id) closeModal(id);
-  };
+  }
 
-  // Init
-  loadState();
-  renderAll();
-})();
+  // Explicit window bindings for maximum browser compatibility
+  Object.assign(window, {
+    switchTab, toggleAssetEditor, addAsset, updateAssetField, askDeleteAsset,
+    toggleMonthlyTable, changeBreakdownPair,
+    openRateModal, saveRates,
+    openSnapshotModal, saveSnapshot, askDeleteSnapshot,
+    openBackupModal, downloadBackupFile, copyBackupCode, handleBackupFile,
+    parsePastedBackup, clearPendingRestore, confirmRestoreBackup,
+    addCashflowItem, deleteCashflowItem,
+    toggleDcaFreqFields, openDcaModal, saveDcaItem, toggleDcaActive, deleteDcaItem,
+    toggleGoalLinkField, openGoalModal, saveGoalItem, askDeleteGoal,
+    setGoalSim, openQuickDeposit, confirmQuickDeposit,
+    openConfirm, runConfirmAction, askReset, confirmReset,
+    openModal, closeModal, backdropClose
+  });
+
+  // Safe Init
+  function initApp() {
+    try {
+      loadState();
+      renderAll();
+    } catch (err) {
+      console.error('初始化失敗，已自動回退至預設範例資料：', err);
+      state = createDefaultState();
+      saveState();
+      renderAll();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 </script>
 </body>
 </html>
