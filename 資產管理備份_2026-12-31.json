@@ -1,0 +1,448 @@
+{
+  "app": "資產管理",
+  "exportedAt": "2026-12-31 16:09",
+  "data": {
+    "version": 5,
+    "lastBackupAt": "2026-12-31 16:09",
+    "rates": {
+      "USD": 33.1,
+      "JPY": 0.2
+    },
+    "assets": [
+      {
+        "id": "liq_richart_twd",
+        "category": "liquid",
+        "name": "Richart 台幣",
+        "currency": "TWD",
+        "amount": 8760,
+        "note": "日常與緊急預備金"
+      },
+      {
+        "id": "liq_richart_jpy",
+        "category": "liquid",
+        "name": "Richart 日幣",
+        "currency": "JPY",
+        "amount": 170022,
+        "note": "日本旅遊換匯備用"
+      },
+      {
+        "id": "liq_sec_bank",
+        "category": "liquid",
+        "name": "Richart 美金",
+        "currency": "USD",
+        "amount": 100.34,
+        "note": "儲蓄險扣款帳戶"
+      },
+      {
+        "id": "stk_0050",
+        "category": "growth",
+        "name": "0050 元大台灣50",
+        "currency": "TWD",
+        "amount": 0,
+        "note": "核心台股市值型 ETF",
+        "costPrice": 49.44,
+        "shares": 20847,
+        "currentPrice": 90.9
+      },
+      {
+        "id": "stk_vti",
+        "category": "growth",
+        "name": "VTI",
+        "currency": "USD",
+        "amount": 0,
+        "note": "美股長期複利配置",
+        "costPrice": 320.118,
+        "shares": 188.00811,
+        "currentPrice": 359.52
+      },
+      {
+        "id": "pro_ins",
+        "category": "protect",
+        "name": "利變型儲蓄險",
+        "currency": "USD",
+        "amount": 10087,
+        "note": "6年期已繳滿"
+      },
+      {
+        "id": "goal_house",
+        "category": "goal",
+        "name": "購屋頭期款專戶",
+        "currency": "TWD",
+        "amount": 0,
+        "note": "目標 250 萬頭期款"
+      },
+      {
+        "id": "goal_trip",
+        "category": "goal",
+        "name": "年度旅遊基金",
+        "currency": "TWD",
+        "amount": 0,
+        "note": "明年出國旅遊專款"
+      },
+      {
+        "id": "debt_cc",
+        "category": "debt",
+        "name": "信用卡當期未繳",
+        "currency": "TWD",
+        "amount": 98154,
+        "note": "下月自動扣繳全額"
+      },
+      {
+        "id": "stk_bjwsddy",
+        "category": "growth",
+        "name": "台積電",
+        "currency": "TWD",
+        "costPrice": 2191.13,
+        "shares": 40,
+        "currentPrice": 2150,
+        "note": ""
+      },
+      {
+        "id": "stk_p13av7u",
+        "category": "growth",
+        "name": "凱美",
+        "currency": "TWD",
+        "costPrice": 171.53,
+        "shares": 1400,
+        "currentPrice": 77.5,
+        "note": ""
+      },
+      {
+        "id": "stk_hq64mgj",
+        "category": "growth",
+        "name": "強茂",
+        "currency": "TWD",
+        "costPrice": 165.73,
+        "shares": 500,
+        "currentPrice": 87.7,
+        "note": ""
+      },
+      {
+        "id": "stk_7umxksu",
+        "category": "growth",
+        "name": "正文",
+        "currency": "TWD",
+        "costPrice": 45.1,
+        "shares": 2000,
+        "currentPrice": 38.45,
+        "note": ""
+      },
+      {
+        "id": "stk_rl8egdm",
+        "category": "growth",
+        "name": "朋程",
+        "currency": "TWD",
+        "costPrice": 184.27,
+        "shares": 200,
+        "currentPrice": 115,
+        "note": ""
+      },
+      {
+        "id": "stk_q66z863",
+        "category": "growth",
+        "name": "金居",
+        "currency": "TWD",
+        "costPrice": 532.76,
+        "shares": 200,
+        "currentPrice": 237,
+        "note": ""
+      },
+      {
+        "id": "ast_uv3pboo",
+        "category": "liquid",
+        "name": "富邦 台幣",
+        "currency": "TWD",
+        "amount": 228952,
+        "note": "證券戶"
+      },
+      {
+        "id": "stk_5nj0xy5",
+        "category": "growth",
+        "name": "VXUS",
+        "currency": "USD",
+        "costPrice": 73.1752,
+        "shares": 352.957,
+        "currentPrice": 77.57,
+        "note": ""
+      },
+      {
+        "id": "stk_9jpjplx",
+        "category": "growth",
+        "name": "QQQ",
+        "currency": "USD",
+        "costPrice": 703.9,
+        "shares": 0.89639,
+        "currentPrice": 669.63,
+        "note": ""
+      },
+      {
+        "id": "stk_l9uhwti",
+        "category": "growth",
+        "name": "00406A",
+        "currency": "TWD",
+        "costPrice": 8.65,
+        "shares": 50000,
+        "currentPrice": 6.27,
+        "note": ""
+      },
+      {
+        "id": "stk_msc6pn8",
+        "category": "growth",
+        "name": "欣興",
+        "currency": "TWD",
+        "costPrice": 878,
+        "shares": 100,
+        "currentPrice": 627,
+        "note": ""
+      },
+      {
+        "id": "ast_sajkhyd",
+        "category": "liquid",
+        "name": "富邦 美金",
+        "currency": "USD",
+        "amount": 368.79,
+        "note": "美股定期定額"
+      },
+      {
+        "id": "ast_5kxiy16",
+        "category": "liquid",
+        "name": "玉山 台幣",
+        "currency": "TWD",
+        "amount": 433294,
+        "note": "證券戶+卡費"
+      },
+      {
+        "id": "ast_utun2fj",
+        "category": "liquid",
+        "name": "玉山 日幣",
+        "currency": "JPY",
+        "amount": 28072,
+        "note": "熊本熊卡扣款"
+      },
+      {
+        "id": "ast_x8u18qj",
+        "category": "liquid",
+        "name": "中信",
+        "currency": "TWD",
+        "amount": 5000,
+        "note": "Line pay卡扣款"
+      }
+    ],
+    "snapshots": [
+      {
+        "month": "2026/12",
+        "totals": {
+          "liquid": 731153,
+          "growth": 5820269,
+          "protect": 333880,
+          "goal": 0,
+          "debt": 98154,
+          "net": 6787148
+        },
+        "items": [
+          {
+            "id": "liq_richart_twd",
+            "name": "Richart 台幣",
+            "category": "liquid",
+            "valueTwd": 8760,
+            "costTwd": 8760
+          },
+          {
+            "id": "liq_richart_jpy",
+            "name": "Richart 日幣",
+            "category": "liquid",
+            "valueTwd": 34004,
+            "costTwd": 34004
+          },
+          {
+            "id": "liq_sec_bank",
+            "name": "Richart 美金",
+            "category": "liquid",
+            "valueTwd": 3321,
+            "costTwd": 3321
+          },
+          {
+            "id": "stk_0050",
+            "name": "0050 元大台灣50",
+            "category": "growth",
+            "valueTwd": 1894992,
+            "costTwd": 1030676
+          },
+          {
+            "id": "stk_vti",
+            "name": "VTI",
+            "category": "growth",
+            "valueTwd": 2237318,
+            "costTwd": 1992116
+          },
+          {
+            "id": "pro_ins",
+            "name": "利變型儲蓄險",
+            "category": "protect",
+            "valueTwd": 333880,
+            "costTwd": 333880
+          },
+          {
+            "id": "goal_house",
+            "name": "購屋頭期款專戶",
+            "category": "goal",
+            "valueTwd": 0,
+            "costTwd": 0
+          },
+          {
+            "id": "goal_trip",
+            "name": "年度旅遊基金",
+            "category": "goal",
+            "valueTwd": 0,
+            "costTwd": 0
+          },
+          {
+            "id": "debt_cc",
+            "name": "信用卡當期未繳",
+            "category": "debt",
+            "valueTwd": 98154,
+            "costTwd": 98154
+          },
+          {
+            "id": "stk_bjwsddy",
+            "name": "台積電",
+            "category": "growth",
+            "valueTwd": 86000,
+            "costTwd": 87645
+          },
+          {
+            "id": "stk_p13av7u",
+            "name": "凱美",
+            "category": "growth",
+            "valueTwd": 108500,
+            "costTwd": 240142
+          },
+          {
+            "id": "stk_hq64mgj",
+            "name": "強茂",
+            "category": "growth",
+            "valueTwd": 43850,
+            "costTwd": 82865
+          },
+          {
+            "id": "stk_7umxksu",
+            "name": "正文",
+            "category": "growth",
+            "valueTwd": 76900,
+            "costTwd": 90200
+          },
+          {
+            "id": "stk_rl8egdm",
+            "name": "朋程",
+            "category": "growth",
+            "valueTwd": 23000,
+            "costTwd": 36854
+          },
+          {
+            "id": "stk_q66z863",
+            "name": "金居",
+            "category": "growth",
+            "valueTwd": 47400,
+            "costTwd": 106552
+          },
+          {
+            "id": "ast_uv3pboo",
+            "name": "富邦 台幣",
+            "category": "liquid",
+            "valueTwd": 228952,
+            "costTwd": 228952
+          },
+          {
+            "id": "stk_5nj0xy5",
+            "name": "VXUS",
+            "category": "growth",
+            "valueTwd": 906241,
+            "costTwd": 854897
+          },
+          {
+            "id": "stk_9jpjplx",
+            "name": "QQQ",
+            "category": "growth",
+            "valueTwd": 19868,
+            "costTwd": 20885
+          },
+          {
+            "id": "stk_l9uhwti",
+            "name": "00406A",
+            "category": "growth",
+            "valueTwd": 313500,
+            "costTwd": 432500
+          },
+          {
+            "id": "stk_msc6pn8",
+            "name": "欣興",
+            "category": "growth",
+            "valueTwd": 62700,
+            "costTwd": 87800
+          },
+          {
+            "id": "ast_sajkhyd",
+            "name": "富邦 美金",
+            "category": "liquid",
+            "valueTwd": 12207,
+            "costTwd": 12207
+          },
+          {
+            "id": "ast_5kxiy16",
+            "name": "玉山 台幣",
+            "category": "liquid",
+            "valueTwd": 433294,
+            "costTwd": 433294
+          },
+          {
+            "id": "ast_utun2fj",
+            "name": "玉山 日幣",
+            "category": "liquid",
+            "valueTwd": 5614,
+            "costTwd": 5614
+          },
+          {
+            "id": "ast_x8u18qj",
+            "name": "中信",
+            "category": "liquid",
+            "valueTwd": 5000,
+            "costTwd": 5000
+          }
+        ]
+      }
+    ],
+    "cashflow": {
+      "incomes": [],
+      "expenses": [],
+      "dcas": []
+    },
+    "goals": [
+      {
+        "id": "sg_house",
+        "name": "購屋頭期款",
+        "targetAmount": 1500000,
+        "currentAmount": 420000,
+        "monthlyDeposit": 8000,
+        "linkedAssetId": "goal_house",
+        "deadline": "2031-12",
+        "note": "自動連動第一頁「購屋頭期款專戶」餘額"
+      },
+      {
+        "id": "sg_trip",
+        "name": "年度日本旅遊基金",
+        "targetAmount": 80000,
+        "currentAmount": 55000,
+        "monthlyDeposit": 3500,
+        "linkedAssetId": "",
+        "deadline": "2027-08",
+        "note": "手動追蹤，可點擊「＋快速存入」累計本月存款"
+      }
+    ],
+    "projection": {
+      "years": 10,
+      "investRate": 7,
+      "cashRate": 1.5,
+      "annualBonus": 80000
+    }
+  }
+}
