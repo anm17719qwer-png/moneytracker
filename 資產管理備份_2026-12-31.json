@@ -1,9 +1,9 @@
 {
   "app": "資產管理",
-  "exportedAt": "2026-12-31 16:09",
+  "exportedAt": "2026-12-31 16:36",
   "data": {
-    "version": 5,
-    "lastBackupAt": "2026-12-31 16:09",
+    "version": 6,
+    "lastBackupAt": "2026-12-31 16:36",
     "rates": {
       "USD": 33.1,
       "JPY": 0.2
@@ -69,7 +69,7 @@
         "name": "購屋頭期款專戶",
         "currency": "TWD",
         "amount": 0,
-        "note": "目標 250 萬頭期款"
+        "note": "目標 300 萬頭期款"
       },
       {
         "id": "goal_trip",
@@ -92,60 +92,66 @@
         "category": "growth",
         "name": "台積電",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 2191.13,
         "shares": 40,
-        "currentPrice": 2150,
-        "note": ""
+        "currentPrice": 2150
       },
       {
         "id": "stk_p13av7u",
         "category": "growth",
         "name": "凱美",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 171.53,
         "shares": 1400,
-        "currentPrice": 77.5,
-        "note": ""
+        "currentPrice": 77.5
       },
       {
         "id": "stk_hq64mgj",
         "category": "growth",
         "name": "強茂",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 165.73,
         "shares": 500,
-        "currentPrice": 87.7,
-        "note": ""
+        "currentPrice": 87.7
       },
       {
         "id": "stk_7umxksu",
         "category": "growth",
         "name": "正文",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 45.1,
         "shares": 2000,
-        "currentPrice": 38.45,
-        "note": ""
+        "currentPrice": 38.45
       },
       {
         "id": "stk_rl8egdm",
         "category": "growth",
         "name": "朋程",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 184.27,
         "shares": 200,
-        "currentPrice": 115,
-        "note": ""
+        "currentPrice": 115
       },
       {
         "id": "stk_q66z863",
         "category": "growth",
         "name": "金居",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 532.76,
         "shares": 200,
-        "currentPrice": 237,
-        "note": ""
+        "currentPrice": 237
       },
       {
         "id": "ast_uv3pboo",
@@ -160,40 +166,44 @@
         "category": "growth",
         "name": "VXUS",
         "currency": "USD",
+        "amount": 0,
+        "note": "",
         "costPrice": 73.1752,
         "shares": 352.957,
-        "currentPrice": 77.57,
-        "note": ""
+        "currentPrice": 77.57
       },
       {
         "id": "stk_9jpjplx",
         "category": "growth",
         "name": "QQQ",
         "currency": "USD",
+        "amount": 0,
+        "note": "",
         "costPrice": 703.9,
         "shares": 0.89639,
-        "currentPrice": 669.63,
-        "note": ""
+        "currentPrice": 669.63
       },
       {
         "id": "stk_l9uhwti",
         "category": "growth",
         "name": "00406A",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 8.65,
         "shares": 50000,
-        "currentPrice": 6.27,
-        "note": ""
+        "currentPrice": 6.27
       },
       {
         "id": "stk_msc6pn8",
         "category": "growth",
         "name": "欣興",
         "currency": "TWD",
+        "amount": 0,
+        "note": "",
         "costPrice": 878,
         "shares": 100,
-        "currentPrice": 627,
-        "note": ""
+        "currentPrice": 627
       },
       {
         "id": "ast_sajkhyd",
@@ -229,6 +239,461 @@
       }
     ],
     "snapshots": [
+      {
+        "month": "2024/01",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1126937
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/02",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1347216
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/03",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1432049
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/04",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1326854
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/05",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1367404
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/06",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1406978
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/07",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1489653
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/08",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1530305
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/09",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1564547
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/10",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1819088
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/11",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1819243
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2024/12",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1814229
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/01",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1895624
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/02",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1901472
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/03",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 1907071
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/04",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 2091736
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/05",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 2097161
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/06",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 2176715
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/07",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 2291980
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/08",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 2378279
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/09",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 4684592
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/10",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 4862907
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/11",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 4916120
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2025/12",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 5166824
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/01",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 5321421
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/02",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 5642116
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/03",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 5331168
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/04",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 5894950
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/05",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 6385620
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/06",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 6649063
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/07",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 6685059
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/08",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 7019266
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/09",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 7061827
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/10",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 6985438
+        },
+        "items": [],
+        "manual": true
+      },
+      {
+        "month": "2026/11",
+        "totals": {
+          "liquid": 0,
+          "growth": 0,
+          "protect": 0,
+          "goal": 0,
+          "debt": 0,
+          "net": 7274236
+        },
+        "items": [],
+        "manual": true
+      },
       {
         "month": "2026/12",
         "totals": {
@@ -408,7 +873,8 @@
             "valueTwd": 5000,
             "costTwd": 5000
           }
-        ]
+        ],
+        "manual": false
       }
     ],
     "cashflow": {
@@ -420,9 +886,9 @@
       {
         "id": "sg_house",
         "name": "購屋頭期款",
-        "targetAmount": 1500000,
+        "targetAmount": 3000000,
         "currentAmount": 420000,
-        "monthlyDeposit": 8000,
+        "monthlyDeposit": 15000,
         "linkedAssetId": "goal_house",
         "deadline": "2031-12",
         "note": "自動連動第一頁「購屋頭期款專戶」餘額"
@@ -430,19 +896,13 @@
       {
         "id": "sg_trip",
         "name": "年度日本旅遊基金",
-        "targetAmount": 80000,
+        "targetAmount": 30000,
         "currentAmount": 55000,
-        "monthlyDeposit": 3500,
-        "linkedAssetId": "",
+        "monthlyDeposit": 5000,
+        "linkedAssetId": "goal_trip",
         "deadline": "2027-08",
-        "note": "手動追蹤，可點擊「＋快速存入」累計本月存款"
+        "note": ""
       }
-    ],
-    "projection": {
-      "years": 10,
-      "investRate": 7,
-      "cashRate": 1.5,
-      "annualBonus": 80000
-    }
+    ]
   }
 }
