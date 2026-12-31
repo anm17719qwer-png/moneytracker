@@ -131,6 +131,32 @@
     }
     .nav-tab:hover:not(.active) { color: var(--text); }
 
+    .range-tabs {
+      display: inline-flex;
+      background: #EAE4DA;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .range-tab {
+      border: none;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .range-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .range-tab:hover:not(.active) { color: var(--text); }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1364,7 +1390,14 @@
             <div class="card-title">淨資產走勢圖</div>
             <div class="card-subtitle">追蹤每個月淨資產長期累積曲線</div>
           </div>
-          <span class="badge badge-neutral" id="trend-range-badge">共 0 期快照</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="range-tabs" role="group" aria-label="走勢圖顯示區間">
+              <button class="range-tab" id="trend-btn-6m" onclick="setTrendRange('6m')">近 6 個月</button>
+              <button class="range-tab" id="trend-btn-1y" onclick="setTrendRange('1y')">近 1 年</button>
+              <button class="range-tab active" id="trend-btn-all" onclick="setTrendRange('all')">全部</button>
+            </div>
+            <span class="badge badge-neutral" id="trend-range-badge">共 0 期快照</span>
+          </div>
         </div>
         <div class="chart-box" id="trend-chart-box"></div>
 
@@ -1880,6 +1913,7 @@
   let openAssetId = null;
   let monthlyTableOpen = false;
   let selectedBreakdownIdx = 0;
+  let trendRange = 'all';
   let pendingRestoreData = null;
   let confirmCallback = null;
   let goalSimState = {};
@@ -2526,10 +2560,33 @@
   }
 
   // ==================== TREND LINE CHART ====================
+  function setTrendRange(range) {
+    trendRange = ['6m', '1y', 'all'].includes(range) ? range : 'all';
+    ['6m', '1y', 'all'].forEach(r => {
+      const btn = document.getElementById('trend-btn-' + r);
+      if (btn) btn.classList.toggle('active', r === trendRange);
+    });
+    renderTrendChart();
+  }
+
   function renderTrendChart() {
     const box = document.getElementById('trend-chart-box');
-    const snaps = state.snapshots;
-    document.getElementById('trend-range-badge').textContent = `共 ${snaps.length} 期快照`;
+    const allSnaps = state.snapshots;
+    const snaps = trendRange === '6m'
+      ? allSnaps.slice(-6)
+      : trendRange === '1y'
+        ? allSnaps.slice(-12)
+        : allSnaps;
+
+    ['6m', '1y', 'all'].forEach(r => {
+      const btn = document.getElementById('trend-btn-' + r);
+      if (btn) btn.classList.toggle('active', r === trendRange);
+    });
+
+    document.getElementById('trend-range-badge').textContent =
+      (trendRange === 'all' || snaps.length === allSnaps.length)
+        ? `共 ${allSnaps.length} 期快照`
+        : `顯示近 ${snaps.length} 期 / 共 ${allSnaps.length} 期`;
 
     if (snaps.length === 0) {
       box.innerHTML = `<div class="empty-hint">尚無歷史快照，請點右上角「存為本月快照」或下方「＋ 手動補登月份」建立紀錄。</div>`;
@@ -2577,7 +2634,8 @@
 
     const dotR = snaps.length > 20 ? 3.5 : 5;
     const dots = pts.map(p => {
-      const prev = p.i > 0 ? snaps[p.i - 1].totals.net : null;
+      const fullIdx = allSnaps.indexOf(p.s);
+      const prev = fullIdx > 0 ? allSnaps[fullIdx - 1].totals.net : null;
       const diff = prev !== null ? p.s.totals.net - prev : 0;
       const pct = prev ? (diff / Math.abs(prev)) * 100 : 0;
       const tip = prev !== null
@@ -4030,7 +4088,7 @@
   // Explicit window bindings for maximum browser compatibility
   Object.assign(window, {
     switchTab, toggleAssetEditor, addAsset, updateAssetField, askDeleteAsset,
-    toggleMonthlyTable, changeBreakdownPair,
+    toggleMonthlyTable, changeBreakdownPair, setTrendRange,
     openManualSnapModal, switchManualSnapTab, toggleManualSnapMode,
     updateManualDetailPreview, checkManualMonthExists, saveManualSnapshot,
     previewBatchManual, importBatchManual,
