@@ -1759,8 +1759,15 @@
           <input type="text" id="dca-name" placeholder="例：0050 元大台灣50 / 儲蓄險年繳" />
         </div>
         <div class="field">
-          <label for="dca-amount">每次扣款金額 (TWD)</label>
-          <input type="number" id="dca-amount" min="1" step="100" placeholder="10000" />
+          <label for="dca-currency">扣款幣別</label>
+          <select id="dca-currency">
+            <option value="TWD">台幣 (TWD)</option>
+            <option value="USD">美金 (USD)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dca-amount">每次扣款金額</label>
+          <input type="number" id="dca-amount" min="0.01" step="any" placeholder="10000 或 300" />
         </div>
         <div class="field">
           <label for="dca-freq">扣款頻率</label>
@@ -2173,6 +2180,7 @@
     s.cashflow.dcas = Array.isArray(s.cashflow.dcas) ? s.cashflow.dcas.map(d => ({
       id: d.id || uid('dca'),
       name: d.name || '定期定額',
+      currency: d.currency === 'USD' ? 'USD' : 'TWD',
       amount: Number(d.amount) || 0,
       freq: ['monthly', 'quarterly', 'yearly'].includes(d.freq) ? d.freq : 'monthly',
       day: Math.min(31, Math.max(1, parseInt(d.day, 10) || 1)),
@@ -2893,11 +2901,17 @@
   }
 
   // ==================== PAGE 2: CASHFLOW, DCA & SAVINGS GOALS ====================
+  function getDcaAmountTwd(d) {
+    const amt = Number(d.amount) || 0;
+    return d.currency === 'USD' ? amt * getRate('USD') : amt;
+  }
+
   function getDcaMonthlyAvg(d) {
     if (!d.active) return 0;
-    if (d.freq === 'quarterly') return d.amount / 3;
-    if (d.freq === 'yearly') return d.amount / 12;
-    return d.amount;
+    const amtTwd = getDcaAmountTwd(d);
+    if (d.freq === 'quarterly') return amtTwd / 3;
+    if (d.freq === 'yearly') return amtTwd / 12;
+    return amtTwd;
   }
 
   function getNextDcaDate(d) {
@@ -2935,13 +2949,15 @@
     const acc = state.assets.find(a => a.id === d.accountId && a.category === 'liquid');
     if (!acc) return null;
     const balTwd = getAssetMetrics(acc).valueTwd;
-    if (balTwd < d.amount) {
+    const neededTwd = getDcaAmountTwd(d);
+    if (balTwd < neededTwd) {
       return {
         dca: d,
         accountName: acc.name,
         balance: balTwd,
-        needed: d.amount,
-        shortfall: d.amount - balTwd,
+        needed: neededTwd,
+        neededOrig: d.currency === 'USD' ? fmtOrig(d.amount, 'USD') : null,
+        shortfall: neededTwd - balTwd,
         daysLeft,
         nextDateStr: `${nextDate.getFullYear()}/${String(nextDate.getMonth() + 1).padStart(2, '0')}/${String(nextDate.getDate()).padStart(2, '0')}`
       };
@@ -2992,7 +3008,7 @@
           <ul>
             ${warnings.map(w => `
               <li>
-                <strong>${escapeHtml(w.dca.name)}</strong> 將於 <strong>${w.nextDateStr}</strong>（${w.daysLeft === 0 ? '今天' : w.daysLeft + ' 天後'}）扣款 ${fmtNT(w.needed)}，
+                <strong>${escapeHtml(w.dca.name)}</strong> 將於 <strong>${w.nextDateStr}</strong>（${w.daysLeft === 0 ? '今天' : w.daysLeft + ' 天後'}）扣款 ${w.neededOrig ? `${w.neededOrig}（約 ${fmtNT(w.needed)}）` : fmtNT(w.needed)}，
                 綁定帳戶「${escapeHtml(w.accountName)}」目前僅有 ${fmtNT(w.balance)}，<strong>短缺 ${fmtNT(w.shortfall)}</strong>。
               </li>
             `).join('')}
@@ -3020,7 +3036,7 @@
         matches.length ? 'has-dca' : '',
         hasWarn ? 'has-warn' : ''
       ].join(' ');
-      const title = matches.length ? matches.map(m => `${m.name} (${fmtNT(m.amount)})`).join('、') : `${day} 日`;
+      const title = matches.length ? matches.map(m => `${m.name} (${m.currency === 'USD' ? fmtOrig(m.amount, 'USD') : fmtNT(m.amount)})`).join('、') : `${day} 日`;
       tlHtml += `
         <div class="${cls}" title="${escapeHtml(title)}">
           <span>${day}</span>
@@ -3047,8 +3063,13 @@
         : d.freq === 'quarterly'
           ? `季繳 (${(d.months || []).join('/')}月)`
           : `年繳 (${(d.months || [])[0] || 1}月)`;
+      const isUsd = d.currency === 'USD';
+      const amtTwd = getDcaAmountTwd(d);
       const avgTxt = d.freq !== 'monthly' ? ` · 月均 ${fmtNT(getDcaMonthlyAvg(d))}` : '';
       const accTxt = acc ? `扣款帳戶：${acc.name}（餘額 ${fmtNT(getAssetMetrics(acc).valueTwd)}）` : '未綁定扣款帳戶';
+      const amtDisplay = isUsd
+        ? `<div style="text-align:right;line-height:1.25;"><strong class="tabular" style="font-size:15px;display:block;">${fmtOrig(d.amount, 'USD')}</strong><span class="tabular" style="font-size:11.5px;color:var(--text-sub);">≈ ${fmtNT(amtTwd)}</span></div>`
+        : `<strong class="tabular" style="font-size:15px;">${fmtNT(d.amount)}</strong>`;
 
       return `
         <div class="dca-item ${d.active ? '' : 'paused'} ${w ? 'warn-row' : ''}">
@@ -3057,6 +3078,7 @@
             <div class="dca-info">
               <div class="dca-name">
                 <span>${escapeHtml(d.name)}</span>
+                ${isUsd ? '<span class="curr-pill">USD</span>' : ''}
                 <span class="badge badge-neutral">${escapeHtml(freqLabel)}</span>
                 ${w ? `<span class="badge badge-warn">⚠️ ${w.daysLeft === 0 ? '今日扣款' : w.daysLeft + ' 天後扣款'} · 差 ${fmtNT(w.shortfall)}</span>` : ''}
               </div>
@@ -3064,7 +3086,7 @@
             </div>
           </div>
           <div class="dca-right">
-            <strong class="tabular" style="font-size:15px;">${fmtNT(d.amount)}</strong>
+            ${amtDisplay}
             <label class="switch" title="${d.active ? '啟用中' : '已暫停'}">
               <input type="checkbox" ${d.active ? 'checked' : ''} onchange="toggleDcaActive('${d.id}')" />
               <span class="slider"></span>
@@ -3855,6 +3877,7 @@
     document.getElementById('dca-modal-title').textContent = item ? '編輯定期定額排程' : '新增定期定額排程';
     document.getElementById('dca-edit-id').value = item ? item.id : '';
     document.getElementById('dca-name').value = item ? item.name : '';
+    document.getElementById('dca-currency').value = item ? (item.currency || 'TWD') : 'TWD';
     document.getElementById('dca-amount').value = item ? item.amount : '';
     document.getElementById('dca-freq').value = item ? item.freq : 'monthly';
     document.getElementById('dca-day').value = item ? item.day : 6;
@@ -3879,6 +3902,7 @@
   function saveDcaItem() {
     const editId = document.getElementById('dca-edit-id').value;
     const name = document.getElementById('dca-name').value.trim();
+    const currency = document.getElementById('dca-currency').value === 'USD' ? 'USD' : 'TWD';
     const amount = Number(document.getElementById('dca-amount').value);
     const freq = document.getElementById('dca-freq').value;
     const day = Math.min(31, Math.max(1, parseInt(document.getElementById('dca-day').value, 10) || 1));
@@ -3900,10 +3924,10 @@
     if (editId) {
       const idx = state.cashflow.dcas.findIndex(d => d.id === editId);
       if (idx >= 0) {
-        state.cashflow.dcas[idx] = Object.assign({}, state.cashflow.dcas[idx], { name, amount, freq, day, months, accountId, note });
+        state.cashflow.dcas[idx] = Object.assign({}, state.cashflow.dcas[idx], { name, currency, amount, freq, day, months, accountId, note });
       }
     } else {
-      state.cashflow.dcas.push({ id: uid('dca'), name, amount, freq, day, months, accountId, active: true, note });
+      state.cashflow.dcas.push({ id: uid('dca'), name, currency, amount, freq, day, months, accountId, active: true, note });
     }
     saveState();
     closeModal('modal-dca');
