@@ -2462,6 +2462,9 @@
     const wrap = document.getElementById('categories-container');
     wrap.innerHTML = CATEGORIES.map(cat => {
       const items = state.assets.filter(a => a.category === cat.key);
+      if (cat.key === 'growth') {
+        items.sort((a, b) => getAssetMetrics(b).valueTwd - getAssetMetrics(a).valueTwd);
+      }
       const spanClass = cat.key === 'debt' ? 'span-full' : '';
       const listHtml = items.length === 0
         ? `<div class="empty-hint">尚無${cat.name}項目，點擊右上角「＋ 新增」開始記錄</div>`
