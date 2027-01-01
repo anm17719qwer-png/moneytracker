@@ -3109,7 +3109,18 @@
       return;
     }
 
-    const sorted = [...dcas].sort((a, b) => a.day - b.day);
+    const freqOrder = { monthly: 1, quarterly: 2, yearly: 3 };
+    const sorted = [...dcas].sort((a, b) => {
+      const fa = freqOrder[a.freq] || 1;
+      const fb = freqOrder[b.freq] || 1;
+      if (fa !== fb) return fa - fb;
+      if (a.freq === 'quarterly' || a.freq === 'yearly') {
+        const ma = (a.months && a.months.length) ? Math.min(...a.months) : 1;
+        const mb = (b.months && b.months.length) ? Math.min(...b.months) : 1;
+        if (ma !== mb) return ma - mb;
+      }
+      return a.day - b.day;
+    });
     listWrap.innerHTML = sorted.map(d => {
       const w = warnMap.get(d.id);
       const acc = state.assets.find(a => a.id === d.accountId && a.category === 'liquid');
