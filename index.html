@@ -906,8 +906,8 @@
       flex: 1;
     }
     .dca-day-pill {
-      min-width: 54px;
-      padding: 6px 8px;
+      min-width: 78px;
+      padding: 6px 9px;
       border-radius: 10px;
       background: #EAE3D8;
       text-align: center;
@@ -915,6 +915,36 @@
       font-weight: 800;
       color: var(--text);
       flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .dca-day-pill.quarterly {
+      background: #E6ECEE;
+      color: #4D6272;
+    }
+    .dca-day-pill.yearly {
+      background: #E9EFEA;
+      color: #4B6652;
+    }
+    .dca-annual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F2ECE3;
+      border: 1px solid #DCD2C4;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dca-annual-pill span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .dca-annual-tag {
+      color: var(--accent);
+      font-weight: 700;
     }
     .dca-info { min-width: 0; }
     .dca-name {
@@ -1521,7 +1551,10 @@
             <div class="card-title">定期定額扣款排程</div>
             <div class="card-subtitle">支援月繳、季繳與年繳，並於扣款前 10 天自動檢查綁定流動性帳戶餘額</div>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="openDcaModal()">＋ 新增定期定額</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="dca-annual-pill tabular" id="dca-annual-summary"><span>一年總繳約</span> NT$ 0</span>
+            <button class="btn btn-primary btn-sm" onclick="openDcaModal()">＋ 新增定期定額</button>
+          </div>
         </div>
 
         <div id="dca-alert-container"></div>
@@ -1795,7 +1828,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="dca-day">每月扣款日 (1–31)</label>
+          <label for="dca-day">扣款日 (1–31)</label>
           <input type="number" id="dca-day" min="1" max="31" value="6" />
         </div>
         <div class="field span-2">
@@ -2906,6 +2939,20 @@
     return d.currency === 'USD' ? amt * getRate('USD') : amt;
   }
 
+  function getDcaAnnualMultiplier(freq) {
+    if (freq === 'quarterly') return 4;
+    if (freq === 'yearly') return 1;
+    return 12;
+  }
+
+  function getDcaAnnualOrig(d) {
+    return (Number(d.amount) || 0) * getDcaAnnualMultiplier(d.freq);
+  }
+
+  function getDcaAnnualTwd(d) {
+    return getDcaAmountTwd(d) * getDcaAnnualMultiplier(d.freq);
+  }
+
   function getDcaMonthlyAvg(d) {
     if (!d.active) return 0;
     const amtTwd = getDcaAmountTwd(d);
@@ -2990,6 +3037,14 @@
     }
 
     const dcas = state.cashflow.dcas;
+    const activeDcasForSum = dcas.filter(d => d.active);
+    const totalAnnualTwd = activeDcasForSum.reduce((s, d) => s + getDcaAnnualTwd(d), 0);
+    const totalMonthlyAvgTwd = activeDcasForSum.reduce((s, d) => s + getDcaMonthlyAvg(d), 0);
+    const sumEl = document.getElementById('dca-annual-summary');
+    if (sumEl) {
+      sumEl.innerHTML = `<span>一年總繳約</span> ${fmtNT(totalAnnualTwd)} <span>（月均 ${fmtNT(totalMonthlyAvgTwd)}）</span>`;
+    }
+
     const warnings = [];
     const warnMap = new Map();
     dcas.forEach(d => {
@@ -3065,16 +3120,31 @@
           : `年繳 (${(d.months || [])[0] || 1}月)`;
       const isUsd = d.currency === 'USD';
       const amtTwd = getDcaAmountTwd(d);
-      const avgTxt = d.freq !== 'monthly' ? ` · 月均 ${fmtNT(getDcaMonthlyAvg(d))}` : '';
+      const annualTwd = getDcaAnnualTwd(d);
+      const annualOrig = getDcaAnnualOrig(d);
+      const itemMonthlyAvg = d.freq === 'quarterly' ? amtTwd / 3 : d.freq === 'yearly' ? amtTwd / 12 : amtTwd;
+      const avgTxt = d.freq !== 'monthly' ? ` · 月均 ${fmtNT(itemMonthlyAvg)}` : '';
+      const annualTxt = isUsd
+        ? ` · <span class="dca-annual-tag">一年繳 ${fmtOrig(annualOrig, 'USD')}（約 ${fmtNT(annualTwd)}）</span>`
+        : ` · <span class="dca-annual-tag">一年繳 ${fmtNT(annualTwd)}</span>`;
       const accTxt = acc ? `扣款帳戶：${acc.name}（餘額 ${fmtNT(getAssetMetrics(acc).valueTwd)}）` : '未綁定扣款帳戶';
+
+      const dayPillClass = d.freq === 'quarterly' ? 'quarterly' : d.freq === 'yearly' ? 'yearly' : '';
+      const dayPillText = d.freq === 'quarterly'
+        ? `每季 ${d.day} 日`
+        : d.freq === 'yearly'
+          ? `每年 ${(d.months && d.months[0]) || 1}/${d.day}`
+          : `每月 ${d.day} 日`;
+      const freqUnitText = d.freq === 'quarterly' ? '每季一次' : d.freq === 'yearly' ? '每年一次' : '每月一次';
+
       const amtDisplay = isUsd
         ? `<div style="text-align:right;line-height:1.25;"><strong class="tabular" style="font-size:15px;display:block;">${fmtOrig(d.amount, 'USD')}</strong><span class="tabular" style="font-size:11.5px;color:var(--text-sub);">≈ ${fmtNT(amtTwd)}</span></div>`
-        : `<strong class="tabular" style="font-size:15px;">${fmtNT(d.amount)}</strong>`;
+        : `<div style="text-align:right;line-height:1.25;"><strong class="tabular" style="font-size:15px;display:block;">${fmtNT(d.amount)}</strong><span style="font-size:11px;color:var(--text-sub);">${freqUnitText}</span></div>`;
 
       return `
         <div class="dca-item ${d.active ? '' : 'paused'} ${w ? 'warn-row' : ''}">
           <div class="dca-left">
-            <div class="dca-day-pill">每月 ${d.day} 日</div>
+            <div class="dca-day-pill ${dayPillClass}">${escapeHtml(dayPillText)}</div>
             <div class="dca-info">
               <div class="dca-name">
                 <span>${escapeHtml(d.name)}</span>
@@ -3082,7 +3152,7 @@
                 <span class="badge badge-neutral">${escapeHtml(freqLabel)}</span>
                 ${w ? `<span class="badge badge-warn">⚠️ ${w.daysLeft === 0 ? '今日扣款' : w.daysLeft + ' 天後扣款'} · 差 ${fmtNT(w.shortfall)}</span>` : ''}
               </div>
-              <div class="dca-sub">${escapeHtml(accTxt)}${avgTxt}${d.note ? ' · ' + escapeHtml(d.note) : ''}</div>
+              <div class="dca-sub">${escapeHtml(accTxt)}${avgTxt}${annualTxt}${d.note ? ' · ' + escapeHtml(d.note) : ''}</div>
             </div>
           </div>
           <div class="dca-right">
@@ -3334,8 +3404,9 @@
     document.getElementById('cf-income-count').textContent = `${incomes.length} 筆收入`;
     document.getElementById('cf-expense-total').textContent = fmtNT(totalExp);
     document.getElementById('cf-expense-count').textContent = `${expenses.length} 筆支出`;
+    const totalDcaAnnual = activeDcas.reduce((s, d) => s + getDcaAnnualTwd(d), 0);
     document.getElementById('cf-dca-total').textContent = fmtNT(totalDcaAvg);
-    document.getElementById('cf-dca-count').textContent = `${activeDcas.length} 筆啟用中`;
+    document.getElementById('cf-dca-count').textContent = `${activeDcas.length} 筆啟用 · 年繳約 ${fmtNT(totalDcaAnnual)}`;
 
     const surEl = document.getElementById('cf-surplus-total');
     surEl.textContent = fmtNT(surplus, surplus < 0);
